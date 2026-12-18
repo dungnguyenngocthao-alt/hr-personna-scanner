@@ -14,7 +14,9 @@
 }
 .res > .container { max-width: calc(1280px + 2 * 32px); margin-inline: auto; }   /* trang kết quả: nội dung rộng tối đa 1280px, căn giữa trang */
 .res__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding-block: var(--space-24) var(--space-16); }
-.res__top .logo__mark { width: 36px; height: auto; }
+.res__top .logo { gap: var(--space-4); }                  /* chữ sát biểu tượng hơn */
+.res__top .logo__mark { width: 48px; height: auto; }      /* biểu tượng to hơn (trước 36px) */
+@media (max-width: 640px) { .res__top .logo__mark { width: 40px; } }
 .res__body { display: grid; gap: var(--space-24); padding-bottom: var(--space-80); }
 
 /* ---------- Banner (Figma 265:3411 … 265:3426: ảnh 1672×940, nhân vật ở nửa phải, nửa trái trống để đặt chữ) ---------- */
@@ -37,7 +39,7 @@
 }
 .res-banner__copy { display: grid; gap: var(--space-16); justify-items: start; min-width: 0; max-width: 500px; }
 .res-banner__pill {
-  padding: var(--space-4) var(--space-12); border-radius: var(--radius-full); background: var(--orange-500); color: var(--white);
+  padding: var(--space-4) var(--space-12); border-radius: var(--radius-full); background: var(--brand-cam); color: var(--white);
   font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); font-weight: 500;
 }
 .res-banner__name { margin: 0; font-size: var(--h1-size); line-height: var(--h1-lh); letter-spacing: var(--h1-ls); font-weight: 700; text-shadow: 0 2px 16px rgba(0,0,0,.18); }
@@ -89,9 +91,9 @@
 }
 .combo__copy { align-self: center; }
 .combo__copy { display: grid; gap: var(--space-12); }
-.combo__names { font-size: var(--h4-size); line-height: var(--h4-lh); font-weight: 700; color: var(--orange-500); display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+.combo__names { font-size: var(--h4-size); line-height: var(--h4-lh); font-weight: 700; color: var(--brand-cam); display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
 .combo__names i { font-style: normal; font-weight: 400; }
-.combo__all6 { font-size: var(--h4-size); line-height: var(--h4-lh); font-weight: 700; color: var(--orange-500); }
+.combo__all6 { font-size: var(--h4-size); line-height: var(--h4-lh); font-weight: 700; color: var(--brand-cam); }
 .combo__note { font-style: italic; color: var(--secondary-foreground); opacity: .8; }
 /* Thẻ chân dung đi kèm: không nền, hình lớn — điểm nhấn của khối nhưng vẫn cùng nhịp bo góc/khoảng cách với các ô khác */
 .combo__deck { display: grid; grid-template-rows: 1fr auto; justify-items: stretch; gap: var(--space-8); }
@@ -165,8 +167,14 @@
 .tile--mate-art:hover img { transform: scale(1.04); }
 .tile--mate-art figcaption {
   position: absolute; left: var(--space-16); bottom: var(--space-16); padding: var(--space-4) var(--space-12); border-radius: var(--radius-full);
-  background: var(--white); color: var(--mate); font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); font-weight: 700;
+  background: var(--mate); color: var(--white); font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); font-weight: 700;   /* tag: nền màu đồng đội, chữ trắng */
 }
+/* Ảnh đồng đội nền trắng (bộ hình mới): hiện trọn hình, không cắt — vừa chiều cao ô, neo phải; nền ô trắng liền với nền ảnh */
+.tile--mate-art--light { background: var(--white); }
+.tile--mate-art--light img { object-fit: contain; object-position: 100% 100%; }
+.tile--mate-art--light:hover img { transform: scale(1.03); transform-origin: 100% 100%; }
+@media (max-width: 860px) { .bento > .tile--mate-art--light { aspect-ratio: 16 / 9; } }   /* ô ảnh đúng tỉ lệ ảnh → không dư khoảng trắng */
+.tile--mate-art[data-mate="TP"] figcaption { background: color-mix(in srgb, var(--mate) 70%, #000); }   /* vàng Tiên Phong quá sáng cho chữ trắng → đậm hơn cùng sắc */
 .tile--mate { display: grid; grid-template-rows: auto auto; align-content: start; gap: var(--space-24); background: color-mix(in srgb, var(--mate) 8%, var(--white)); }   /* ô ôm nội dung, khoảng cách bình thường; nền = tông nhạt của màu chân dung đồng đội (cùng công thức --pc-soft) */
 .mate__text { display: grid; gap: var(--space-8); }
 .tile--mate .tile__kicker { color: var(--mate); }
@@ -187,15 +195,19 @@
 }
 .tile__eyebrow { font-size: var(--p-mini-size); line-height: var(--p-mini-lh); letter-spacing: var(--p-mini-ls); font-weight: 700; text-transform: uppercase; color: var(--white); }
 .tile--tcp .h3 { margin: 0 0 var(--space-4); color: var(--white); }
+/* Nhà Kiến Tạo: không ảnh nền — gradient màu chân dung (đậm phía chữ → sáng dần về Glaucous) */
+.res[data-pc="KT"] .tile--tcp { background: linear-gradient(115deg, color-mix(in srgb, var(--pc) 70%, #000) 0%, var(--pc) 55%, color-mix(in srgb, var(--pc) 65%, var(--brand-glaucous)) 100%); }
+.res[data-pc="KT"] .tile--tcp::before, .res[data-pc="DH"] .tile--tcp::before, .res[data-pc="GM"] .tile--tcp::before, .res[data-pc="TL"] .tile--tcp::before, .res[data-pc="TP"] .tile--tcp::before, .res[data-pc="GN"] .tile--tcp::before { display: none; }
+.res[data-pc="DH"] .tile--tcp, .res[data-pc="GM"] .tile--tcp, .res[data-pc="TL"] .tile--tcp, .res[data-pc="TP"] .tile--tcp, .res[data-pc="GN"] .tile--tcp { background: linear-gradient(115deg, color-mix(in srgb, var(--pc) 70%, #000) 0%, var(--pc) 55%, color-mix(in srgb, var(--pc) 78%, #fff) 100%); }   /* các chân dung còn lại: đậm phía chữ → sáng dần trong cùng sắc (không pha Glaucous) */
 .tile--tcp b { color: var(--white); }
 .tcp__btn { justify-self: start; margin-top: var(--space-12); --_bg: var(--white); --_bg-hover: var(--indigo-50); --_fg: var(--indigo-950); --_bd: transparent; }
 
 .tile--brand { gap: var(--space-12); }
-.brand__logo { height: 40px; width: auto; display: block; }
+.brand__logo { width: 120px; height: auto; display: block; }   /* ≥ 100px theo brand book */
 .brand__badges { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 .brand__badges .badge { font-weight: 700; }
 .brand__links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
-.brand__links a { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); border-radius: var(--radius-sm); background: var(--slate-50); color: #2E2A7C; text-decoration: none; font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); font-weight: 500; }
+.brand__links a { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); border-radius: var(--radius-sm); background: var(--page-bg); color: var(--brand-ink); text-decoration: none; font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); font-weight: 500; }
 .brand__links a:hover { background: var(--indigo-50); }
 .brand__links svg.lucide { width: 20px; height: 20px; flex: none; }
 .brand__meta { color: var(--slate-500, #64748B); }
@@ -205,7 +217,7 @@
 .res__foot { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); }   /* cách khối trên/dưới bằng gap của .res__body (24px) */
 .res__foot #idle:empty { display: none; }   /* dòng đếm giờ chỉ có ở máy booth */
 .res__foot .btn { --_fg: var(--foreground); }
-.res__disclaimer { display: grid; gap: var(--space-8); width: 100%; max-width: 720px; margin-inline: auto; text-align: left; color: #64748B; }   /* rộng tối đa 720px, chữ căn trái, khối căn giữa trang */
+.res__disclaimer { display: grid; gap: var(--space-8); width: 100%; max-width: 720px; margin-inline: auto; text-align: left; color: var(--muted-foreground); }   /* rộng tối đa 720px, chữ căn trái, khối căn giữa trang */
 .res__disclaimer p { margin: 0; }
 .res__sources { margin: calc(-1 * var(--space-4)) 0 0; padding-left: var(--space-20); display: grid; gap: var(--space-4); }   /* 3 nguồn tham khảo, mỗi nguồn một dòng */
 
@@ -297,3 +309,25 @@
 .res[data-pc="TP"] .tile--tcp::before { background: linear-gradient(100deg, color-mix(in srgb, var(--pc) 55%, #2a1600) 0%, color-mix(in srgb, var(--pc) 62%, #2a1600) 38%, color-mix(in srgb, var(--pc) 40%, transparent) 72%, transparent 100%); }   /* tối phía chữ, trong dần để lộ núi */
 .res[data-pc="TL"] .tile--tcp::before { background: linear-gradient(100deg, color-mix(in srgb, var(--pc) 90%, transparent) 0%, color-mix(in srgb, var(--pc) 62%, transparent) 42%, color-mix(in srgb, var(--pc) 22%, transparent) 75%, transparent 100%); }   /* lộ rõ đám đông phía phải */
 .res[data-pc="TP"] .tile__q, .res[data-pc="TP"] .tile__q-label { color: color-mix(in srgb, var(--pc) 62%, #000); }   /* vàng cần đậm hơn để đạt 4.5:1 */
+
+/* ---------- Banner sáng (ảnh nền trắng/xanh nhạt, vd. Nhà Kiến Tạo) — bật bằng TEXT.result.bannerTone ---------- */
+.res-banner--light { background: var(--white); color: var(--pc-deep); }
+/* Hình chiếm ~64% bên phải (nhân vật bắt đầu từ ~37% chiều ngang ảnh) → không lấn vùng chữ; mép trái mờ nhẹ vào nền trắng */
+.res-banner--light .res-banner__art { width: 64%; }
+.res-banner--light .res-banner__art img { object-position: 100% 40%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%); mask-image: linear-gradient(90deg, transparent 0%, #000 14%); }
+.res-banner--light::after { display: none; }   /* nền trắng sẵn, chữ đậm: không cần lớp phủ */
+@media (min-width: 641px) and (max-width: 860px) {   /* tablet dọc (768): giống bản 375 — khung 4:3, ảnh giữ trọn chiều cao (không cắt vòng tròn), neo mép phải */
+  .res-banner--light .res-banner__art { aspect-ratio: 4 / 3; }
+}
+@media (min-width: 861px) and (max-width: 1199px) {   /* tablet ngang: banner hẹp → hình nhỏ lại, chữ hẹp lại để không chồng nhau */
+  .res-banner--light .res-banner__art { width: 56%; }
+  .res-banner--light .res-banner__copy { max-width: 40%; }
+}
+.res-banner--light .res-banner__name { text-shadow: none; color: color-mix(in srgb, var(--pc) 72%, #0b0a1f); }   /* tên chân dung: tông đậm giống ô "Điều ít ai dám nói với bạn" (.tile--dark) */
+.res-banner--light .res-banner__en { color: var(--pc-deep); opacity: .75; }
+.res-banner--light .res-banner__quote svg.lucide { color: var(--pc); fill: var(--pc); }
+@media (max-width: 860px) {
+  .res-banner--light::after { display: none; }
+  .res-banner--light .res-banner__art { width: auto; }
+  .res-banner--light .res-banner__art img { object-position: 100% 40%; -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, #000 80%, transparent 100%); }   /* neo mép phải: không cắt tay + khối hộp */
+}

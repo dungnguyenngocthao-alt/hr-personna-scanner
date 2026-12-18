@@ -37,7 +37,7 @@
   function endAttempt() { store.clear(); S = null; go(); }
 
   let idleTimer = null;
-  /* Logo TCP (bản nền sáng) — dùng ở hero và thanh trên các màn làm bài */
+  /* Logo TCP ở thanh trên: biểu tượng tam giác + chữ nằm ngang (theo yêu cầu, thay cho bản xếp dọc của brand book). Chữ màu Indigo thương hiệu. */
   const logo = (cls = '') => `<span class="logo ${cls}"><img class="logo__mark" src="assets/logo-mark.png" alt="" width="160" height="128">${esc(TEXT.brandShort)}</span>`;
 
   /* Thứ tự các bước để biết đang đi tới hay lùi lại → hướng trượt khi chuyển màn */
@@ -76,8 +76,8 @@
   /* ---------- Trang chủ ---------- */
   function renderHome() {
     const H = TEXT.home;
-    const cards = ORDER.map(c => `<figure class="cards__item" style="--persona:${color(c)}">
-        <img src="assets/card-${c}.webp?v=4" alt="Minh họa ${esc(P[c].name)}" width="720" height="975" loading="lazy">
+    const cards = ORDER.map(c => `<figure class="cards__item" style="--persona:var(--persona-art-${c.toLowerCase()})">
+        <img src="assets/card-${c}.webp?v=19" alt="Minh họa ${esc(P[c].name)}" width="720" height="975" loading="lazy">
         <figcaption><b>${esc(P[c].name)}</b><span>${esc(P[c].en)}</span></figcaption>
       </figure>`).join('');
     app.innerHTML = `
@@ -97,7 +97,7 @@
           <button class="btn btn--lg btn--round intro__cta" id="start">${esc(H.cta)} ${icon('arrow-right')}</button>
         </div>
       </div>
-      <div class="hero__art"><img src="assets/hero-scene.webp" alt="${esc(H.heroAlt)}" width="1672" height="941"></div>
+      <div class="hero__art"><img src="assets/hero-vector.webp?v=5" alt="${esc(H.heroAlt)}" width="3344" height="1882"></div>
     </div></div></section>
     <section class="cards-band" aria-label="${esc(H.stripLabel)}"><div class="container"><div class="cards home-block">
       <div class="cards__head">
@@ -357,12 +357,14 @@
   /* ---------- Thẻ Nhân Vật (Figma 5:3192 … 67:3143) — bố cục bento + banner ---------- */
   const D = window.PERSONA_DETAIL, ESS = window.ESSENCE, FR = window.FRAMES;
   const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');   // `**…**` trong đặc tả = chữ đậm
-  const cut = c => `assets/card-${c}.webp?v=4`;   // thẻ chân dung Figma 265:3428 … 265:3433 (xuất 3x, lưu 720px)
+  const cut = c => `assets/card-${c}.webp?v=19`;   // thẻ chân dung Figma 265:3428 … 265:3433 (xuất 3x, lưu 720px)
   /* Nền khối "Mảnh ghép chiến lược": assets/tcp-{mã}.jpg là vùng chỉ có đồ vật (không có người), cắt sẵn từ PNG gốc
      của banner rồi phóng lên 1600px cho màn retina → không còn vỡ hạt. Điểm neo dọc giữ đúng phần tranh đẹp nhất.
      URL để inline (không qua biến CSS). */
   const TCP_POS = { KT: '0% 100%', DH: '0% 100%', TP: '100% 60%', GN: '0% 55%', GM: '100% 15%', TL: '50% 40%' };   // TP: cụm núi bên phải ảnh; TL: đám đông (đã bỏ nhân vật chính); GM: chỉ cụm biểu đồ (cắt từ banner-GM, bỏ người)
-  const tcpBg = c => `background-image:url('assets/tcp-${c}.webp?v=5');background-size:cover;background-position:${TCP_POS[c]}`;
+  /* Kiến Tạo, Đồng Hành: bỏ ảnh nền, dùng gradient màu chân dung (đặt trong result.css) */
+  const TCP_NO_IMG = new Set(['KT', 'DH', 'GM', 'TL', 'TP', 'GN']);
+  const tcpBg = c => TCP_NO_IMG.has(c) ? '' : `background-image:url('assets/tcp-${c}.webp?v=5');background-size:cover;background-position:${TCP_POS[c]}`;
 
   /* Phân loại 10 trường hợp Figma: single · double1 (A có chân dung phụ) · double2 (B) · multi3 (C) · multi6 (D) */
   function resultCase(r) {
@@ -438,14 +440,14 @@
       <header class="container res__top">${logo()}</header>
 
       <section class="container res__body">
-        <div class="res-banner enter">
+        <div class="res-banner${(R.bannerTone || {})[pc] === 'light' ? ' res-banner--light' : ''} enter">
           <div class="res-banner__copy">
             <span class="res-banner__pill">${esc(R.eyebrow)}</span>
             <h1 class="res-banner__name">${esc(p.name)}</h1>
             <p class="res-banner__en">${esc(p.en)} · ${esc(p.role)}</p>
             <blockquote class="res-banner__quote">${icon('quote')}<span>${esc(p.chatRieng)}</span></blockquote>
           </div>
-          <div class="res-banner__art"><img src="assets/banner-${pc}.webp" alt="Minh họa ${esc(p.name)}" width="1672" height="940" fetchpriority="high"></div>
+          <div class="res-banner__art"><img src="assets/banner-${pc}.webp?v=12" alt="Minh họa ${esc(p.name)}" width="1672" height="940" fetchpriority="high"></div>
         </div>
 
         <div class="bento">
@@ -480,8 +482,8 @@
           </article>
           ${qArt ? `<figure class="q-art" style="--span:5"><img src="${qArt}" alt="" loading="lazy"></figure>` : ''}
 
-          <figure class="tile tile--mate-art" style="--span:5;--bn-mate:var(--banner-${tm.toLowerCase()});--mate:${color(tm)}">
-            <img src="assets/banner-${tm}.webp" alt="Minh họa ${esc(P[tm].name)}" width="1672" height="940" loading="lazy">
+          <figure class="tile tile--mate-art${(R.bannerTone || {})[tm] === 'light' ? ' tile--mate-art--light' : ''}" data-mate="${tm}" style="--span:5;--bn-mate:var(--banner-${tm.toLowerCase()});--mate:${color(tm)}">
+            <img src="assets/banner-${tm}.webp?v=12" alt="Minh họa ${esc(P[tm].name)}" width="1672" height="940" loading="lazy">
             <figcaption>${esc(P[tm].name)}</figcaption>
           </figure>
           <article class="tile tile--mate" style="--span:7;--mate:${color(tm)}">
@@ -502,7 +504,7 @@
             <a class="btn btn--round tcp__btn" href="${R.tcp.url + utm}" target="_blank" rel="noopener">${esc(R.tcp.cta)} ${icon('arrow-right')}</a>
           </article>
           <article class="tile tile--brand" style="--span:5">
-            <img class="brand__logo" src="assets/logo.webp" alt="${esc(TEXT.brand)}" height="40">
+            <img class="brand__logo" src="assets/logo-tcp.webp?v=1" alt="${esc(TEXT.brand)}" width="600" height="549">
             <p class="p-sm">${esc(B.desc)}</p>
             <div class="brand__badges">${B.badges.map(b => `<span class="badge badge--secondary">${esc(b)}</span>`).join('')}</div>
             <ul class="brand__links">${B.programs.map(x => `<li><a href="${R.tcp.url + utm}" target="_blank" rel="noopener">${esc(x)} ${icon('arrow-right')}</a></li>`).join('')}</ul>

@@ -20,9 +20,11 @@
   --gray-400: #9CA3AF; --gray-500: #6B7280; --gray-600: #4B5563; --gray-700: #374151;
   --gray-800: #1F2937; --gray-900: #111827; --gray-950: #030712;
 
-  --indigo-50:  #EEF2FF; --indigo-100: #E0E7FF; --indigo-200: #C7D2FE; --indigo-300: #A5B4FC;
-  --indigo-400: #818CF8; --indigo-500: #6366F1; --indigo-600: #4F46E5; --indigo-700: #4338CA;
-  --indigo-800: #3730A3; --indigo-900: #312E81; --indigo-950: #1E1B4B;
+  /* Dải "indigo" dựng lại từ hệ màu thương hiệu ([TCP] Brand Book 3.1): Indigo #1F1F6D – Glaucous #8091FD – White.
+     Giữ tên --indigo-* để code không phải đổi. 50–300: tint Glaucous trên nền trắng · 400 = Glaucous · 500–800: pha Glaucous → Indigo · 900 = Indigo. */
+  --indigo-50:  #F5F6FF; --indigo-100: #EBEDFF; --indigo-200: #D9DEFE; --indigo-300: #B9C2FE;
+  --indigo-400: #8091FD; --indigo-500: #545EBC; --indigo-600: #41479F; --indigo-700: #303487;
+  --indigo-800: #272879; --indigo-900: #1F1F6D; --indigo-950: #16164E;
 
   --orange-50: #FFF7ED; --orange-100: #FFEDD5; --orange-400: #FB923C; --orange-500: #F97316;
   --orange-600: #EA580C; --orange-700: #C2410C;
@@ -34,21 +36,27 @@
   --brand-navy-deep: #00126A;
   --brand-navy-darkest: #001A33;
   --brand-blue: #0068FF;
-  /* Màu lấy mẫu từ logo chính thức (assets/logo.webp) */
-  --brand-wordmark: var(--indigo-900);   /* chữ logo — theo feedback dùng indigo/900 (#312E81); mẫu gốc logo là #202B74 */
-  --brand-dot: #F2542C;
+  /* Hệ màu thương hiệu — [TCP] Brand Book, mục 3.1 Brand color system */
+  --brand-indigo: #1F1F6D;
+  --brand-glaucous: #8091FD;
+  --brand-cam: #F2552C;
+  --brand-cam-2: #EF5F50;
+  --brand-cam-3: #FF8A73;
+  --brand-grey-1: #CDCED0; --brand-grey-2: #ABADAF; --brand-grey-3: #8C8E91; --brand-grey-4: #58595B;
+  --brand-wordmark: var(--brand-indigo);
+  --brand-dot: var(--brand-cam);
 
   /* ---------- Semantic · general ---------- */
   --background: #FFFFFF;
   --foreground: #1F2937;
-  --primary: #4F46E5;
+  --primary: var(--brand-indigo);      /* brand book: Indigo */
   --primary-foreground: #F9FAFB;
   --secondary: #F3F4F6;
-  --secondary-foreground: #312E81;
+  --secondary-foreground: var(--brand-indigo);   /* brand book: Indigo #1F1F6D */
   --accent: #F3F4F6;
   --accent-foreground: #6366F1;
   --muted: #F3F4F6;
-  --muted-foreground: #6B7280;
+  --muted-foreground: var(--brand-grey-4);       /* brand book: bậc xám đậm nhất #58595B */
   --destructive: #DC2626;
   --border: #E5E7EB;
   --input: #FFFFFF;
@@ -56,11 +64,11 @@
   /* card / popover */
   --card: #FFFFFF;
   --card-foreground: #020617;
-  --popover: #3730A3;
+  --popover: var(--brand-indigo);
   --popover-foreground: #FFFFFF;
 
   /* focus (giá trị gốc Figma — xem cảnh báo a11y) */
-  --ring: #E0E7FF;
+  --ring: var(--indigo-100);
   --ring-secondary: #F4F4F5;
   --ring-error: #FCA5A5;
 
@@ -72,9 +80,9 @@
   --outline: rgba(255,255,255,0.1);
   --outline-hover: rgba(51,65,85,0.033);
   --outline-active: rgba(51,65,85,0.05);
-  --primary-hover: #6366F1;
+  --primary-hover: var(--indigo-700);
   --secondary-bg: var(--indigo-50);          /* Button Secondary dùng indigo/50, KHÔNG phải --secondary */
-  --secondary-hover: #E0E7FF;
+  --secondary-hover: var(--indigo-100);
   --backdrop: rgba(51,65,85,0.6);
   --destructive-border: #EF4444;
   --destructive-subtle: #FEF2F2;
@@ -143,26 +151,26 @@
 
   /* CTA thương hiệu: orange/500 theo feedback Design (16/10).
      Lưu ý a11y: chữ trắng trên orange/500 chỉ đạt 2.8:1 (AA cần 4.5:1 với chữ thường). */
-  --brand-cta: var(--orange-500);
-  --brand-cta-hover: var(--orange-600);
+  --brand-cta: var(--brand-cam);
+  --brand-cta-hover: #D9441D;   /* Cam đậm hơn 1 nấc cho hover */
   --brand-cta-foreground: #FFFFFF;
-  --brand-highlight: var(--orange-500);    /* icon nhấn trên trang giới thiệu */
-  --brand-ink: var(--indigo-900);          /* chữ chàm đậm: tiêu đề, nhãn */
-  --page-bg: var(--slate-50);              /* nền trang Scanner */
-  --header-gradient: linear-gradient(100deg, var(--indigo-950) 0%, var(--indigo-800) 55%, var(--indigo-600) 100%);
-  --brand-gradient: linear-gradient(90deg, var(--indigo-600) 0%, var(--indigo-400) 100%);
+  --brand-highlight: var(--brand-cam);    /* icon nhấn trên trang giới thiệu */
+  --brand-ink: var(--brand-indigo);          /* chữ chàm đậm: tiêu đề, nhãn */
+  --page-bg: #FAFBFF;                 /* nền trang: tint Glaucous rất nhạt (brand book: nền sáng dùng được logo gradient) */
+  --header-gradient: linear-gradient(100deg, var(--brand-indigo) 0%, var(--indigo-700) 55%, var(--indigo-500) 100%);   /* gradient Indigo → Glaucous */
+  --brand-gradient: linear-gradient(90deg, var(--brand-indigo) 0%, var(--brand-glaucous) 100%);
   --illustration-paper: #FBF5EE;           /* nền giấy của bộ minh họa (lấy mẫu từ hero.jpg) */
 
   /* Display — bậc chữ lớn hơn H1 cho tiêu đề hero. Tuân quy tắc tracking: chữ càng lớn càng khít. */
   --display-size: 64px; --display-lh: 68px; --display-ls: -2.5px;
 
   /* 6 màu chân dung (đặc tả nghiệp vụ mục 7.3) */
-  --persona-kt: #2E5E8C;
-  --persona-dh: #2F8577;
-  --persona-tp: #C98A12;
-  --persona-gn: #5B4A9E;
-  --persona-gm: #1F7A4D;
-  --persona-tl: #C23B3B;
+  --persona-kt: #4954C3;   /* đặc tả 7.3: #2E5E8C → màu đo từ hình minh họa trang chủ (bộ 18/12), tương phản ≥ 4.5:1 */
+  --persona-dh: #4D7A5E;   /* đặc tả 7.3: #2F8577 → màu đo từ hình minh họa trang chủ (bộ 18/12), tương phản ≥ 4.5:1 */
+  --persona-tp: #996907;   /* đặc tả 7.3: #C98A12 → màu đo từ hình minh họa trang chủ (bộ 18/12), tương phản ≥ 4.5:1 */
+  --persona-gn: #6D4EB5;   /* đặc tả 7.3: #5B4A9E → màu đo từ hình minh họa trang chủ (bộ 18/12), tương phản ≥ 4.5:1 */
+  --persona-gm: #4D7B7A;   /* đặc tả 7.3: #1F7A4D → màu đo từ hình minh họa trang chủ (bộ 18/12), tương phản ≥ 4.5:1 */
+  --persona-tl: #D83519;   /* đặc tả 7.3: #C23B3B → màu đo từ hình minh họa trang chủ (bộ 18/12), tương phản ≥ 4.5:1 */
 
   /* Màu nền banner / khối "Mảnh ghép chiến lược" / ô ảnh đồng đội — dùng ĐÚNG màu chân dung của đặc tả (mục 7.3),
      không lấy mẫu từ ảnh. Giữ tên --banner-* để code không phải đổi. */
@@ -172,4 +180,12 @@
   --banner-gn: var(--persona-gn);
   --banner-gm: var(--persona-gm);
   --banner-tl: var(--persona-tl);
+  /* Màu chữ theo màu hình minh họa (bộ hình vector mới, đã chỉnh theo hệ màu thương hiệu).
+     Chỉ dùng ở trang chủ (tên 6 chân dung). Đạt tương phản ≥ 4.5:1 trên nền trắng. */
+  --persona-art-kt: var(--persona-kt);   /* trang chủ dùng chung màu với trang kết quả */
+  --persona-art-dh: var(--persona-dh);   /* trang chủ dùng chung màu với trang kết quả */
+  --persona-art-tp: var(--persona-tp);   /* trang chủ dùng chung màu với trang kết quả */
+  --persona-art-gn: var(--persona-gn);   /* trang chủ dùng chung màu với trang kết quả */
+  --persona-art-gm: var(--persona-gm);   /* trang chủ dùng chung màu với trang kết quả */
+  --persona-art-tl: var(--persona-tl);   /* trang chủ dùng chung màu với trang kết quả */
 }

@@ -303,6 +303,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- Logo ---------- */
 .logo { display: inline-flex; align-items: center; white-space: nowrap; gap: var(--space-10); color: var(--brand-wordmark); text-decoration: none;
   font-size: 18px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; }   /* weight theo design system: 400 · 500 · 700 */
+/* Logo ảnh chính thức: rộng 100px = kích thước tối thiểu digital trong brand book (mục 2.5) */
+.logo__img { display: block; width: 100px; height: auto; }
 .logo__mark { flex: none; display: block; width: 36px; height: auto; }
 .logo--sm { font-size: 15px; gap: var(--space-8); }
 .logo--sm .logo__mark { width: 28px; }

@@ -24,7 +24,7 @@ body { background: var(--page-bg); }
 .logo--hero { font-size: 20px; gap: var(--space-10); }
 .logo--hero .logo__mark { width: 48px; }
 .hero__title { color: var(--brand-ink); }
-.hero__accent { color: var(--orange-500); white-space: nowrap; }
+.hero__accent { color: var(--brand-cam); white-space: nowrap; }
 .hero__lead { color: var(--brand-ink); }
 .hero__method { margin-top: var(--space-4); font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); font-style: italic; color: var(--brand-ink); opacity: .8; }
 .hero__art { justify-self: center; width: 100%; min-width: 0; }
@@ -44,7 +44,7 @@ body { background: var(--page-bg); }
 .facts { display: flex; justify-content: flex-start; width: 100%; gap: var(--space-48); margin-bottom: 0; padding: 0; list-style: none; }   /* desktop: căn trái */
 .fact { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); text-align: left; }
 .fact__icon {
-  width: 40px; height: 48px; background-color: var(--orange-500);
+  width: 40px; height: 48px; background-color: var(--brand-cam);
   -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }
 .fact__text { font-size: var(--p-sm-size); line-height: var(--p-sm-lh); font-weight: 700; text-transform: uppercase; letter-spacing: var(--p-sm-ls); color: var(--brand-ink); white-space: nowrap; }
@@ -52,10 +52,10 @@ body { background: var(--page-bg); }
 /* Lời mời: [1000+ cam · người đã kiểm tra · Bạn thì sao?] một dòng chữ, bên dưới là nút chàm đặc (không còn khung chàm) */
 .intro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-16); width: 100%; }
 .intro__proof { margin: 0; text-wrap: pretty; }   /* một câu liền: "1000+" nằm trong dòng chữ, hết chỗ thì xuống dòng tự nhiên */
-.intro__num { margin-right: var(--space-4); font-size: var(--h3-size); line-height: var(--h3-lh); font-weight: 700; letter-spacing: var(--h3-ls);   /* Heading 3 */ color: var(--orange-500); }
+.intro__num { margin-right: var(--space-4); font-size: var(--h3-size); line-height: var(--h3-lh); font-weight: 700; letter-spacing: var(--h3-ls);   /* Heading 3 */ color: var(--brand-cam); }
 .intro__lines { font-size: var(--h4-size); line-height: var(--h4-lh); font-weight: 500; color: var(--brand-ink); }
 .intro__ask { white-space: nowrap; }   /* "Bạn thì sao?" không bị tách, hết chỗ thì cả cụm xuống dòng */
-.intro__cta { --_bg: var(--brand-ink); --_bg-hover: var(--indigo-800); --_fg: var(--white); font-weight: 700; text-transform: uppercase; }   /* cỡ nút theo design system: btn--lg (40px, chữ 14px) */
+.intro__cta { --_bg: var(--brand-ink); --_bg-hover: #2E2E8F; --_fg: var(--white); font-weight: 700; text-transform: uppercase; }   /* cỡ nút theo design system: btn--lg (40px, chữ 14px) */
 
 /* ---------- Home: slider 6 chân dung (ngang, cuộn bắt điểm) ---------- */
 .cards-band { background: var(--page-bg); margin-block: var(--space-16) 0; }   /* cùng nền với hero */
@@ -97,7 +97,7 @@ body { background: var(--page-bg); }
 }
 .gender__col { width: 100%; max-width: 600px; display: grid; justify-items: center; gap: var(--space-16); }   /* cùng bề ngang cột câu hỏi (600px) */
 .gender__head { display: grid; justify-items: center; gap: var(--space-12); text-align: center; }
-.gender__title { margin: 0; color: var(--indigo-800); font-size: var(--h3-size); line-height: var(--h3-lh); font-weight: 700; }
+.gender__title { margin: 0; color: var(--brand-ink); font-size: var(--h3-size); line-height: var(--h3-lh); font-weight: 700; }
 .gender__lead { margin: 0; color: var(--black); font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); }
 .gender__options { display: grid; grid-template-columns: repeat(2, 262px); justify-content: center; gap: var(--space-24); width: 100%; }
 .gender__card {
@@ -114,7 +114,7 @@ body { background: var(--page-bg); }
 .gender__card:focus-visible { box-shadow: var(--focus-ring); }
 .gender__card[aria-checked="true"] { background: var(--indigo-50); border-color: var(--primary); }
 .gender__card[aria-checked="true"] .gender__art::before { background: var(--indigo-200); }
-.gender__card[aria-checked="true"] .gender__label { color: var(--primary); font-weight: 500; }
+.gender__card[aria-checked="true"] .gender__label { color: var(--brand-ink); font-weight: 500; }
 .gender__options:has([aria-checked="true"]) .gender__card[aria-checked="false"] { opacity: .6; }
 .gender__top { display: flex; justify-content: center; }
 .gender__nav { display: flex; justify-content: center; }
@@ -158,7 +158,7 @@ body { background: var(--page-bg); }
   padding: var(--space-12) var(--space-16) var(--space-12) var(--space-40); min-height: 174px;
   background: var(--white); border: 0; border-radius: var(--radius-12);   /* flat: block mặc định màu trắng trên nền slate-50 */
 }
-.quiz__q { flex: 1 1 auto; min-width: 0; margin: 0; max-width: 240px; padding-block: var(--space-8); font-size: var(--h4-size); line-height: var(--h4-lh); font-weight: 700; color: var(--indigo-800); text-wrap: balance; }
+.quiz__q { flex: 1 1 auto; min-width: 0; margin: 0; max-width: 240px; padding-block: var(--space-8); font-size: var(--h4-size); line-height: var(--h4-lh); font-weight: 700; color: var(--brand-ink); text-wrap: balance; }
 .quiz__art { display: block; flex: none; width: 360px; max-width: 52%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
 .quiz__options { display: grid; gap: var(--space-8); width: 100%; }
 /* Rich radio (DS radio.md) */
@@ -180,8 +180,8 @@ body { background: var(--page-bg); }
 /* ---------- Form (Figma 5:1179) — ô nhập gạch chân ---------- */
 .lead { padding-block: var(--space-24) var(--space-40); }
 .lead__head { display: grid; gap: var(--space-4); width: 100%; text-align: center; }
-.lead__eyebrow { font-size: var(--p-mini-size); line-height: var(--p-mini-lh); letter-spacing: var(--p-mini-ls); text-transform: uppercase; color: var(--indigo-800); }
-.lead__title { color: var(--indigo-800); }
+.lead__eyebrow { font-size: var(--p-mini-size); line-height: var(--p-mini-lh); letter-spacing: var(--p-mini-ls); text-transform: uppercase; color: var(--brand-ink); }
+.lead__title { color: var(--brand-ink); }
 .lead__lead { margin-top: var(--space-12); color: var(--foreground); }
 .lead__form { display: flex; flex-direction: column; align-items: center; gap: var(--space-16); width: 100%; padding: var(--space-32); background: var(--white); border-radius: var(--radius-lg); }   /* form trong khối trắng, đồng bộ với các khối khác */
 .uline { display: grid; gap: var(--space-4); width: 100%; }
@@ -304,7 +304,8 @@ body { background: var(--page-bg); }
 .hero__grid.home-block { background: transparent; padding: 0; border-radius: 0; overflow: visible; gap: var(--space-24); align-items: stretch; }
 .hero__copy .hero__title { font-size: var(--h2-size); line-height: var(--h2-lh); letter-spacing: var(--h2-ls); }   /* mọi khổ màn hình: tối đa bằng bản 1440 (H2 30px; mobile token H2 = 24px) */
 .hero__copy { max-width: none; background: var(--white); border-radius: var(--radius-lg); padding: var(--space-48); align-content: center; }
-.hero__art { display: flex; align-items: center; justify-self: stretch; margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--indigo-100); }   /* ảnh hero-scene.webp có nền riêng, phủ kín khối */
+.hero__art { display: flex; align-items: center; justify-self: stretch; margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: transparent; }   /* bỏ nền khối: ảnh nằm thẳng trên nền trang (bản cũ: hero-scene.webp, nền trắng) */
+.hero__art img { mix-blend-mode: multiply; }   /* nền trắng của hero-vector.webp hoà vào nền trang */
 .hero__art img { width: 100%; height: auto; object-fit: contain; -webkit-mask-image: none; mask-image: none; }
 /* Hai khối cạnh nhau từ 1200px: chữ gọn lại (tiêu đề H2, body P-sm, chú thích P-mini) để khối chữ cao xấp xỉ ảnh */
 @media (min-width: 1200px) {
@@ -330,6 +331,9 @@ body { background: var(--page-bg); }
 .cards-band { margin: 0; padding-bottom: var(--space-80); }
 .cards-band .cards.home-block { padding: var(--space-32) var(--space-40) var(--space-24); }   /* khối chân dung nền trắng (home-block) */
 .cards__track { padding-block: var(--space-8); }
+/* Chừa chỗ cho hình phóng 1.08 khi hover (dải thẻ có overflow nên sẽ cắt phần tràn):
+   đệm thêm trên + hai bên, bù lại bằng lề âm để bố cục không xê dịch. */
+.cards__track { padding: var(--space-24) var(--space-16) var(--space-8); margin: calc(-1 * var(--space-16)) calc(-1 * var(--space-16)) 0; scroll-padding-inline: var(--space-16); }
 .cards__item {
   gap: var(--space-12); padding: var(--space-8) 0 var(--space-12);   /* không nền riêng cho từng thẻ, chỉ hình + tên trên khối trắng */
 }
