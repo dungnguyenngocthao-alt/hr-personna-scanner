@@ -215,6 +215,7 @@
 
 /* Chân trang */
 .res__foot { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); }   /* cách khối trên/dưới bằng gap của .res__body (24px) */
+.res__foot .btn--outline { --_bg: transparent; --_bg-hover: transparent; }   /* nút Outline của DS v2 nhưng bỏ nền trắng (theo yêu cầu) */
 .res__foot #idle:empty { display: none; }   /* dòng đếm giờ chỉ có ở máy booth */
 .res__disclaimer { display: grid; gap: var(--space-8); width: 100%; max-width: 720px; margin-inline: auto; text-align: left; color: var(--muted-foreground); }   /* rộng tối đa 720px, chữ căn trái, khối căn giữa trang */
 .res__disclaimer p { margin: 0; }
