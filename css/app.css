@@ -65,6 +65,7 @@ body { background: var(--page-bg); }
 .cards { padding-block: var(--space-40) var(--space-16); }
 .home-disclaimer { font-style: italic; margin-top: var(--space-16); }
 .cards__head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-16); margin-bottom: var(--space-20); }
+.cards__title .h2 { font-weight: 700; }   /* cùng độ đậm với tiêu đề hero "Bạn thuộc hình mẫu HR nào?" */
 .cards__title { display: grid; gap: var(--space-4); }
 .cards__title .h2 { color: var(--brand-ink); }
 .cards__nav { display: flex; gap: var(--space-8); }
