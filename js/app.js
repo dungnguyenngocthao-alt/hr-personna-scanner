@@ -10,6 +10,13 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => { if (!(k in vars)) throw new Error('Thiếu biến ' + k); return vars[k]; });
   const color = code => `var(--persona-${code.toLowerCase()})`;
+  /* Ảnh minh họa: khai báo các cỡ có sẵn trong assets/sizes/ (tạo bằng tools/make-sizes.py) để trình duyệt chọn đúng cỡ hiển thị.
+     Nếu chỉ dùng ảnh gốc 1400–3344px, trình duyệt phải thu nhỏ 4–7 lần và nét mảnh bị răng cưa. */
+  const IMG_W = { 'hero-vector': [800, 1200, 1600, 2200], card: [240, 400, 800], banner: [900, 1300, 1800, 2400], mate: [500, 900], q: [300, 560, 900] };
+  const pic = (src, sizes) => {
+    const m = src.match(/^assets\/((hero-vector|card|banner|mate|q)[^.]*)\.webp(\?.*)?$/);
+    return `src="${src}"` + (m ? ` srcset="${IMG_W[m[2]].map(w => `assets/sizes/${m[1]}-${w}.webp${m[3] || ''} ${w}w`).join(', ')}" sizes="${sizes}"` : '');
+  };
   const icon = (name, cls = '') => `<i data-lucide="${name}" class="${cls}" aria-hidden="true"></i>`;
   const icons = () => { try { window.lucide && window.lucide.createIcons(); } catch (e) {} };
 
@@ -37,8 +44,8 @@
   function endAttempt() { store.clear(); S = null; go(); }
 
   let idleTimer = null;
-  /* Logo TCP ở thanh trên: biểu tượng tam giác + chữ nằm ngang (theo yêu cầu, thay cho bản xếp dọc của brand book). Chữ màu Indigo thương hiệu. */
-  const logo = (cls = '') => `<span class="logo ${cls}"><img class="logo__mark" src="assets/logo-mark.png" alt="" width="160" height="128">${esc(TEXT.brandShort)}</span>`;
+  /* Logo TCP ở thanh trên: logo ngang chính thức, lấy nguyên từ header web TCP (#tcp-logo-h) */
+  const logo = (cls = '') => `<span class="logo ${cls}"><img class="logo__h" src="assets/logo-tcp-h.svg?v=1" alt="${esc(TEXT.brand)}" width="141" height="30"></span>`;
 
   /* Thứ tự các bước để biết đang đi tới hay lùi lại → hướng trượt khi chuyển màn */
   const stepOf = () => !S ? 0 : S.screen === 'gender' ? 1 : S.screen === 'quiz' ? 2 + S.q : S.screen === 'form' ? 8 : 9;
@@ -54,6 +61,50 @@
     else renderResult();
     icons();
     window.scrollTo({ top: 0, behavior: 'instant' });
+    scrollReveal();
+  }
+  /* Hiện dần khi cuộn tới (trang chủ + trang kết quả), theo .reveal của site TCP: mờ → rõ, trượt lên 24px, các khối cùng hàng so le 70ms.
+     Class chỉ được gắn bằng JS, nên trình duyệt không hỗ trợ hoặc máy bật "giảm chuyển động" thì nội dung hiện sẵn.
+     Mỗi khối chạy một lần; xong thì gỡ class để trả lại hiệu ứng hover gốc. */
+  const REVEAL = '.hero__copy > *, .hero__art, .cards__head, .cards__item, .cards__nav, .home-disclaimer, .bento .tile, .q-art, .skills > li, .res__foot, .res__disclaimer';
+  let revealIO = null;
+  function scrollReveal() {
+    revealIO?.disconnect(); revealIO = null;
+    if ((S && S.screen !== 'result') || !('IntersectionObserver' in window) || reduceMotion()) return;
+    const els = [...app.querySelectorAll(REVEAL)], track = document.getElementById('cardsTrack');
+    /* Trang chủ gần như nằm gọn trong một màn hình nên chạy từ tốn: từng dòng hero → tiêu đề → 6 thẻ, cách nhau 100ms, mỗi khối 0,8s.
+       Trang kết quả dài, giữ nhịp của site TCP (70ms, 0,7s). */
+    const home = !S, step = home ? 100 : 70, most = home ? 8 : 5, dur = home ? 800 : 700;
+    const show = (el, i) => {
+      const delay = Math.min(i, most) * step;
+      el.style.transitionDelay = `${delay}ms`; el.classList.add('in');
+      setTimeout(() => { el.classList.remove('reveal', 'reveal--slow', 'in'); el.style.transitionDelay = ''; }, delay + dur + 100);
+    };
+    els.forEach(el => { el.classList.add('reveal'); el.classList.toggle('reveal--slow', home); });
+    let alive = false, born = performance.now();
+    const io = revealIO = new IntersectionObserver(entries => {
+      if (!alive) { alive = true; born = performance.now(); }   // mốc bắt đầu chạy thật
+      let i = 0;
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        show(en.target, i++);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.filter(el => !el.classList.contains('cards__item')).forEach(el => revealIO.observe(el));
+    /* 6 thẻ chờ tới khi mép trên của dải thẻ lên quá 70% màn hình (tức là đã cuộn tới), rồi hiện lần lượt, kể cả thẻ nằm ngoài khung ngang */
+    let dealt = false;
+    const deal = () => {
+      if (dealt) return; dealt = true; cardsIO.disconnect();
+      // Vừa mở trang: đợi hero và tiêu đề "6 chân dung HR" hiện trước (tối đa 0,75s), rồi mới tới 6 thẻ
+      setTimeout(() => track.querySelectorAll('.cards__item').forEach(show), Math.max(0, 750 - (performance.now() - born)));
+    };
+    const cardsIO = track && new IntersectionObserver(([en]) => { if (en.isIntersecting) deal(); }, { rootMargin: '0px 0px -30% 0px' });
+    cardsIO?.observe(track);
+    // Dải thẻ đã ló ra mà người xem không cuộn: hiện sau khi hero chạy xong, không để khoảng trắng trống
+    track && setTimeout(() => { if (track.isConnected && track.getBoundingClientRect().top < innerHeight - 60) deal(); }, 1200);
+    // Chốt an toàn: observer không phản hồi (tab nền, webview không vẽ khung hình…) thì bỏ hiệu ứng, nội dung hiện hết
+    setTimeout(() => { if (!alive) { io.disconnect(); cardsIO?.disconnect(); els.forEach(el => el.classList.remove('reveal')); } }, 1500);
   }
   /* Chuyển màn kiểu "lướt": màn cũ trượt ra, màn mới trượt vào theo hướng cuộn (đi tới = lên, lùi lại = xuống).
      Dùng View Transitions khi trình duyệt hỗ trợ; nếu không thì chỉ trượt màn mới vào. */
@@ -77,7 +128,7 @@
   function renderHome() {
     const H = TEXT.home;
     const cards = ORDER.map(c => `<figure class="cards__item" style="--persona:var(--persona-art-${c.toLowerCase()})">
-        <img src="assets/card-${c}.webp?v=19" alt="Minh họa ${esc(P[c].name)}" width="720" height="975" loading="lazy">
+        <img ${pic(`assets/card-${c}.webp?v=19`, '(min-width: 1025px) 15vw, (min-width: 641px) 31vw, 260px')} alt="Minh họa ${esc(P[c].name)}" width="720" height="975" loading="lazy">
         <figcaption><b>${esc(P[c].name)}</b><span>${esc(P[c].en)}</span></figcaption>
       </figure>`).join('');
     app.innerHTML = `
@@ -86,7 +137,7 @@
       <div class="hero__copy enter">
         <h1 class="h1 hero__title">${esc(H.title[0])}<br><span class="hero__accent">${esc(H.title[1])}</span></h1>
         <p class="p hero__lead">${esc(H.lead)}</p>
-        <p class="p hero__method">${esc(H.method)}</p>
+        <p class="p hero__method">${H.method.map(t => `<span>${esc(t)}</span>`).join(' ')}</p>
         <ul class="facts">${H.facts.map(f => `<li class="fact"><span class="fact__icon" style="-webkit-mask-image:url('${f.img}');mask-image:url('${f.img}')" aria-hidden="true"></span>
           <span class="fact__text">${esc(fill(f.label, { seconds: CONFIG.TIME_PROMISE_SECONDS }))}</span></li>`).join('')}</ul>
         <div class="intro">
@@ -97,7 +148,7 @@
           <button class="btn btn--lg btn--round intro__cta" id="start">${esc(H.cta)} ${icon('arrow-right')}</button>
         </div>
       </div>
-      <div class="hero__art"><img src="assets/hero-vector.webp?v=5" alt="${esc(H.heroAlt)}" width="3344" height="1882"></div>
+      <div class="hero__art"><img ${pic('assets/hero-vector.webp?v=6', '(min-width: 1441px) 900px, (min-width: 1025px) 64vw, 100vw')} alt="${esc(H.heroAlt)}" width="3344" height="1882"></div>
     </div></div></section>
     <section class="cards-band" aria-label="${esc(H.stripLabel)}"><div class="container"><div class="cards home-block">
       <div class="cards__head">
@@ -188,7 +239,7 @@
       </div>
       <div class="quiz__card enter">
         <h1 class="quiz__q" id="qt">${esc(Q.q)}</h1>
-        <img class="quiz__art" src="${Q.img[S.gender] || Q.img.female}" alt="" aria-hidden="true" width="640" height="360">
+        <img class="quiz__art" ${pic(Q.img[S.gender] || Q.img.female, '270px')} alt="" aria-hidden="true" width="640" height="360">
       </div>
       <div class="quiz__options" role="radiogroup" aria-labelledby="qt">
         ${order.map((code, pos) => `<button type="button" class="option" role="radio" data-code="${code}" data-pos="${pos + 1}" aria-checked="${sel === code}" tabindex="${(sel ? sel === code : pos === 0) ? 0 : -1}">
@@ -197,7 +248,7 @@
       ${navDown('next', T.next, !sel)}
     </div></section>`;
     app.querySelectorAll('.option').forEach(b => b.onclick = () => choose(b.dataset.code, +b.dataset.pos));
-    document.getElementById('back').onclick = () => { if (i === 0) S.screen = 'gender'; else S.q--; save(); go(); };
+    document.getElementById('back').onclick = () => { clearTimeout(autoNext); if (i === 0) S.screen = 'gender'; else S.q--; save(); go(); };
     document.getElementById('next').onclick = next;
   }
   let autoNext = null;
@@ -215,6 +266,7 @@
   }
   document.addEventListener('keydown', e => {
     if (!S || S.screen !== 'quiz' || e.target.closest('input,select,textarea') || document.querySelector('.backdrop')) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;   // phím tắt trình duyệt (Cmd+1 đổi tab…) không phải là chọn đáp án
     if (/^[1-6]$/.test(e.key)) {
       const pos = +e.key; choose(S.displayedOrder[S.q][pos - 1], pos);
       const el = app.querySelector(`.option[data-pos="${pos}"]`); el && el.focus();
@@ -236,6 +288,7 @@
   function scrollStep(d) {
     if (!S || Date.now() < navLock || document.querySelector('.backdrop')) return;
     if (d < 0) {
+      clearTimeout(autoNext);
       if (S.screen === 'quiz') { if (S.q === 0) S.screen = 'gender'; else S.q--; }
       else if (S.screen === 'form') { S.screen = 'quiz'; S.q = 5; }
       else return;
@@ -409,7 +462,7 @@
       const text = kase === 'multi6' ? fill(FR.ALL6, { primary: p.name })
         : kase === 'multi3' ? fill(FR.C, { e1: ESS[pc], e2: ESS[others[0]], e3: ESS[others[1]] })
         : fill(FR.B, { e1: ESS[pc], e2: ESS[crew[0]] });
-      const slides = crew.map((c, i) => `<figure class="combo__card" data-i="${i}"${i ? ' hidden' : ''} style="--c:${color(c)}"><img src="${cut(c)}" alt="Minh họa ${esc(P[c].name)}" width="240" height="240"><figcaption><b>${esc(P[c].name)}</b><span>${esc(P[c].en)}</span></figcaption></figure>`).join('');
+      const slides = crew.map((c, i) => `<figure class="combo__card" data-i="${i}"${i ? ' hidden' : ''} style="--c:${color(c)}"><img ${pic(cut(c), '280px')} alt="Minh họa ${esc(P[c].name)}" width="240" height="240"><figcaption><b>${esc(P[c].name)}</b><span>${esc(P[c].en)}</span></figcaption></figure>`).join('');
       const nav = crew.length > 1 ? `<div class="combo__nav"><button class="btn btn--ghost icon-btn btn--sm" data-dir="-1" aria-label="Chân dung trước">${icon('chevron-left')}</button><span class="p-mini" id="combo-pos">1 / ${crew.length}</span><button class="btn btn--ghost icon-btn btn--sm" data-dir="1" aria-label="Chân dung sau">${icon('chevron-right')}</button></div>` : '';
       combo = `<article class="tile tile--combo">
         <div class="combo__copy">
@@ -434,9 +487,23 @@
         <p class="tile__kicker">${esc(a.t)}</p><p class="p-sm">${md(a.x)}</p></article>`;
     const utm = `?utm_source=hrdigest2026&utm_medium=web&utm_campaign=hr_persona_scanner&utm_content=persona_${pc.toLowerCase()}`;
     const B = R.brandCard;
+    /* "Đồng đội ăn ý": một thẻ liền, hình đồng đội đã tách nền (assets/mate-{mã}.webp) đứng sát đáy thẻ, nền chuyển từ trắng sang màu của đồng đội */
+    const mateText = `<div class="mate__text">
+              <p class="tile__kicker">${esc(R.teammateTitle)}</p>
+              <p class="mate__body">${tmText}</p>
+            </div>
+            <figure class="mate__quote">
+              ${icon('quote')}
+              <blockquote>${esc(p.quote)}</blockquote>
+            </figure>`;
+    const mateVars = `--mate:${color(tm)};--mate-soft:var(--tint-${tm.toLowerCase()})`;
+    const mateBlock = `<article class="tile tile--mate" style="--span:12;${mateVars}">
+            <div class="duo__art"><img ${pic(`assets/mate-${tm}.webp?v=2`, '(min-width: 861px) 490px, 90vw')} alt="Minh họa ${esc(P[tm].name)}" loading="lazy"></div>
+            <div class="duo__copy">${mateText}</div>
+          </article>`;
 
     app.innerHTML = `
-    <div class="res" data-pc="${pc}" style="--pc:${color(pc)};--bn:var(--banner-${pc.toLowerCase()})">
+    <div class="res" data-pc="${pc}" style="--pc:${color(pc)};--pc-soft:var(--tint-${pc.toLowerCase()});--bn:var(--banner-${pc.toLowerCase()})">
       <header class="container res__top">${logo()}</header>
 
       <section class="container res__body">
@@ -447,7 +514,7 @@
             <p class="res-banner__en">${esc(p.en)} · ${esc(p.role)}</p>
             <blockquote class="res-banner__quote">${icon('quote')}<span>${esc(p.chatRieng)}</span></blockquote>
           </div>
-          <div class="res-banner__art"><img src="assets/banner-${pc}.webp?v=12" alt="Minh họa ${esc(p.name)}" width="1672" height="940" fetchpriority="high"></div>
+          <div class="res-banner__art"><img ${pic(`assets/banner-${pc}.webp?v=14`, '(min-width: 1345px) 1110px, (min-width: 861px) 84vw, 130vw')} alt="Minh họa ${esc(p.name)}" width="1672" height="940" fetchpriority="high"></div>
         </div>
 
         <div class="bento">
@@ -480,22 +547,9 @@
             <p class="tile__q-label">${icon('message-circle-question')} ${esc(R.questionTitle)}</p>
             <p class="tile__q">${esc(p.question)}</p>
           </article>
-          ${qArt ? `<figure class="q-art" style="--span:5"><img src="${qArt}" alt="" loading="lazy"></figure>` : ''}
+          ${qArt ? `<figure class="q-art" style="--span:5"><img ${pic(qArt, '450px')} alt="" loading="lazy"></figure>` : ''}
 
-          <figure class="tile tile--mate-art${(R.bannerTone || {})[tm] === 'light' ? ' tile--mate-art--light' : ''}" data-mate="${tm}" style="--span:5;--bn-mate:var(--banner-${tm.toLowerCase()});--mate:${color(tm)}">
-            <img src="assets/banner-${tm}.webp?v=12" alt="Minh họa ${esc(P[tm].name)}" width="1672" height="940" loading="lazy">
-            <figcaption>${esc(P[tm].name)}</figcaption>
-          </figure>
-          <article class="tile tile--mate" style="--span:7;--mate:${color(tm)}">
-            <div class="mate__text">
-              <p class="tile__kicker">${esc(R.teammateTitle)}</p>
-              <p class="mate__body">${tmText}</p>
-            </div>
-            <figure class="mate__quote">
-              ${icon('quote')}
-              <blockquote>${esc(p.quote)}</blockquote>
-            </figure>
-          </article>
+          ${mateBlock}
 
           <article class="tile tile--tcp" style="--span:7;${tcpBg(pc)}">
             <p class="tile__eyebrow">${esc(R.tcp.eyebrow)}</p>
@@ -504,9 +558,9 @@
             <a class="btn btn--round tcp__btn" href="${R.tcp.url + utm}" target="_blank" rel="noopener">${esc(R.tcp.cta)} ${icon('arrow-right')}</a>
           </article>
           <article class="tile tile--brand" style="--span:5">
-            <img class="brand__logo" src="assets/logo-tcp.webp?v=1" alt="${esc(TEXT.brand)}" width="600" height="549">
+            <img class="brand__logo" src="assets/logo-tcp-h.svg?v=1" alt="${esc(TEXT.brand)}" width="141" height="30">
             <p class="p-sm">${esc(B.desc)}</p>
-            <div class="brand__badges">${B.badges.map(b => `<span class="badge badge--secondary">${esc(b)}</span>`).join('')}</div>
+            <p class="p-mini brand__badges">${B.badges.map(b => `<span>${esc(b)}</span>`).join(' ')}</p>
             <ul class="brand__links">${B.programs.map(x => `<li><a href="${R.tcp.url + utm}" target="_blank" rel="noopener">${esc(x)} ${icon('arrow-right')}</a></li>`).join('')}</ul>
             <p class="p-mini brand__meta">${esc(B.more)} <a href="${R.tcp.url}" target="_blank" rel="noopener">${esc(B.site)}</a><br>${esc(B.contact)}</p>
           </article>

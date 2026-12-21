@@ -24,27 +24,29 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 
 /* ---------- Typography ---------- */
-.display, .h1, .h2, .h3, .h4 { margin: 0; font-weight: 700; text-wrap: balance; }
+.display, .h1, .h2, .h3, .h4 { margin: 0; font-weight: 600; color: var(--ink); text-wrap: balance; }
 .display { font-size: var(--display-size); line-height: var(--display-lh); letter-spacing: var(--display-ls); font-weight: 700; }
-.h1 { font-size: var(--h1-size); line-height: var(--h1-lh); letter-spacing: var(--h1-ls); }
+.h1 { font-size: var(--h1-size); line-height: var(--h1-lh); letter-spacing: var(--h1-ls); font-weight: 700; }
 .h2 { font-size: var(--h2-size); line-height: var(--h2-lh); letter-spacing: var(--h2-ls); }
 .h3 { font-size: var(--h3-size); line-height: var(--h3-lh); letter-spacing: var(--h3-ls); }
 .h4 { font-size: var(--h4-size); line-height: var(--h4-lh); letter-spacing: var(--h4-ls); }
 .p      { margin: 0; font-size: var(--p-size); line-height: var(--p-lh); }
 .p-sm   { margin: 0; font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); }
 .p-mini { margin: 0; font-size: var(--p-mini-size); line-height: var(--p-mini-lh); letter-spacing: var(--p-mini-ls); }
+.p, .p-sm, .p-mini, .mate__body { text-wrap: pretty; }   /* tránh chữ mồ côi ở dòng cuối */
+.tile__kicker, .res-banner__en { text-wrap: balance; }
 .fw-500 { font-weight: 500; } .fw-700 { font-weight: 700; }
 .text-muted { color: var(--muted-foreground); }
 .text-ink { color: var(--brand-ink); }
-.eyebrow { font-size: var(--p-mini-size); line-height: var(--p-mini-lh); letter-spacing: var(--p-mini-ls); font-weight: 700; text-transform: uppercase; color: var(--brand-ink); }
+.eyebrow { font-size: 12px; line-height: 16px; letter-spacing: .6px; font-weight: 700; text-transform: uppercase; color: var(--brand-cam); }   /* DS v2 Overline, màu cam thương hiệu theo yêu cầu */
 .text-gradient { background: var(--brand-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .mono { font-family: var(--font-mono); }
 
 @media (max-width: 640px) {
   :root {
     --display-size: 40px; --display-lh: 44px; --display-ls: -1.5px;
-    --h1-size: 32px; --h1-lh: 38px; --h1-ls: -1px;
-    --h2-size: 24px; --h2-lh: 30px;
+    --h1-size: 30px; --h1-lh: 36px; --h1-ls: -0.6px;
+    --h2-size: 24px; --h2-lh: 30px; --h2-ls: -0.4px;
   }
 }
 
@@ -55,37 +57,49 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn {
   --_bg: var(--primary); --_fg: var(--primary-foreground); --_bg-hover: var(--primary-hover); --_bd: transparent;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
-  min-height: 36px; padding: var(--space-8) var(--space-16);
-  border: 1px solid var(--_bd); border-radius: var(--radius-sm);
+  min-height: 40px; padding: 0 var(--space-16);   /* DS v2 btn-md */
+  border: 1px solid var(--_bd); border-radius: var(--radius-cta);
   background: var(--_bg); color: var(--_fg);
-  font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); font-weight: 500;
+  font-size: 16px; line-height: 22px; letter-spacing: -0.04px; font-weight: 600;
   text-decoration: none; cursor: pointer; white-space: nowrap;
-  transition: background-color .15s ease, opacity .15s ease;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
 }
-.btn:hover { background: var(--_bg-hover); }
-.btn:focus-visible { box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+.btn:hover { background: var(--_bg-hover); border-color: var(--_bd-hover, var(--_bd)); transform: scale(1.03); }
+.btn:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { .btn:hover, .btn:active { transform: none; } }
+.btn:focus-visible { box-shadow: var(--focus-ring); border-radius: var(--radius-cta); }
 .btn--round, .btn--round:focus-visible { border-radius: var(--radius-full); }
-.btn:disabled, .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; pointer-events: none; }
+.btn:disabled, .btn[aria-disabled="true"] { background: var(--surface-indigo); color: var(--ink-subtle); border-color: var(--hairline); cursor: not-allowed; pointer-events: none; transform: none; }
 
-.btn--secondary   { --_bg: var(--secondary-bg); --_fg: var(--secondary-foreground); --_bg-hover: var(--secondary-hover); }
-.btn--outline     { --_bg: var(--outline); --_fg: var(--foreground); --_bg-hover: var(--outline-hover); --_bd: var(--border-3); }
+.btn > svg.lucide { width: 18px; height: 18px; }
+.btn--sm > svg.lucide { width: 16px; height: 16px; }
+/* Mũi tên trong nút: nét 1.8 và trượt 4px khi hover, như mũi tên của btn-text trên web TCP */
+.btn > svg.lucide-arrow-right { stroke-width: 1.8; transition: transform .2s ease; }
+.btn:hover > svg.lucide-arrow-right, .btn:focus-visible > svg.lucide-arrow-right { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .btn:hover > svg.lucide-arrow-right, .btn:focus-visible > svg.lucide-arrow-right { transform: none; } }
+
+.btn--secondary   { --_bg: var(--secondary-bg); --_fg: var(--primary); --_bg-hover: var(--secondary-hover); }
+.btn--outline     { --_bg: #FFFFFF; --_fg: var(--ink); --_bg-hover: #FFFFFF; --_bd: var(--border-strong); --_bd-hover: var(--ink); }
 .btn--ghost       { --_bg: var(--ghost); --_fg: var(--ghost-foreground); --_bg-hover: var(--ghost-hover); }
 .btn--ghost-muted { --_bg: var(--ghost); --_fg: var(--ghost-foreground); --_bg-hover: var(--ghost-hover); }
 .btn--ghost-muted > span { opacity: .5; }
-.btn--destructive { --_bg: var(--destructive); --_fg: #FFFFFF; --_bg-hover: var(--red-700); font-weight: 700; }
-/* MỞ RỘNG: CTA thương hiệu (nút cam ở wireframe) */
-.btn--cta { --_bg: var(--brand-cta); --_fg: var(--brand-cta-foreground); --_bg-hover: var(--brand-cta-hover); font-weight: 700; text-transform: uppercase; }   /* tracking theo .btn (P-sm) */
+.btn--destructive { --_bg: var(--destructive); --_fg: #FFFFFF; --_bg-hover: color-mix(in srgb, var(--destructive) 86%, #fff); }
+/* CTA chính = nút Primary của DS v2 (cam chỉ dùng cho điểm nhấn nhỏ, không tô nút) */
+.btn--cta { --_bg: var(--primary); --_fg: #FFFFFF; --_bg-hover: var(--primary-hover); }
 
-.btn--lg   { min-height: 40px; padding: var(--space-8) var(--space-24); }
-.btn--sm   { min-height: 32px; padding: var(--space-6) var(--space-12); gap: var(--space-6); }
+.btn--lg   { min-height: 48px; padding: 0 var(--space-20); font-size: 18px; line-height: 24px; letter-spacing: 0; font-weight: 500; }   /* DS v2 btn mặc định */
+.btn--sm   { min-height: 32px; padding: 0 var(--space-12); gap: var(--space-6); font-size: 14px; line-height: 20px; }
 .btn--mini { min-height: 24px; padding: var(--space-4) var(--space-8); gap: var(--space-6); font-size: var(--p-mini-size); line-height: var(--p-mini-lh); letter-spacing: var(--p-mini-ls); }
 /* MỞ RỘNG: XL cho màn booth cảm ứng (vùng chạm ≥ 48px) */
 .btn--xl   { min-height: 48px; padding: var(--space-12) var(--space-24); font-size: var(--p-size); line-height: var(--p-lh); letter-spacing: 0; }
 .btn--xl .icon, .btn--xl svg.lucide { width: 20px; height: 20px; }
 .btn--block { width: 100%; }
+/* DS v2: trên điện thoại mọi nút dùng cỡ md (40px, chữ 16px/600) */
+@media (max-width: 767px) { .btn--lg { min-height: 40px; padding: 0 var(--space-16); font-size: 16px; line-height: 22px; letter-spacing: -0.04px; font-weight: 600; } }
 
 /* ---------- Icon Button (icon-button.md) ---------- */
-.btn.icon-btn { padding: var(--space-8); width: 36px; min-height: 36px; }
+.btn.icon-btn { padding: 0; width: 40px; min-height: 40px; border-radius: 50%; }
+.btn.icon-btn:hover, .btn.icon-btn:active { transform: none; }   /* web TCP: nút tròn chỉ đổi màu viền, không phóng */
 .btn.icon-btn.btn--lg { width: 40px; min-height: 40px; }
 .btn.icon-btn.btn--sm { width: 32px; min-height: 32px; }
 .btn.icon-btn.btn--mini { width: 24px; min-height: 24px; padding: var(--space-4); }
@@ -98,7 +112,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls);
   text-decoration: none; border-radius: var(--radius-sm);
 }
-.link-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.link-btn { transition: color .2s ease; }
+.link-btn:hover { color: var(--primary-bright); }   /* DS v2 btn-text */
 .link-btn--lg { font-size: var(--p-size); line-height: var(--p-lh); letter-spacing: var(--p-ls); padding: 0 var(--space-3); }
 .link-btn--sm { font-size: var(--p-mini-size); line-height: var(--p-mini-lh); letter-spacing: var(--p-mini-ls); padding: 0 var(--space-3); }
 
@@ -284,7 +299,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: grid; gap: var(--space-16);
   background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-12); box-shadow: var(--shadow-lg);
 }
-.dialog__title { margin: 0; font-size: var(--h4-size); line-height: var(--h4-lh); font-weight: 700; color: var(--foreground); }
+.dialog__title { margin: 0; font-size: var(--h4-size); line-height: var(--h4-lh); letter-spacing: var(--h4-ls); font-weight: 600; color: var(--ink); }
 .dialog__desc { margin: 0; font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); color: var(--muted-foreground); }
 .dialog__actions { display: flex; justify-content: flex-end; gap: var(--space-8); }
 @media (max-width: 640px) {

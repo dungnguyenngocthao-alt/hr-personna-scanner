@@ -12,6 +12,22 @@
 :root {
   color-scheme: light;
 
+  /* ---------- TCP Design System v2 (repo tcp-website: themes/tcp-v2/preview.html, assets/site.css) ----------
+     Nguồn gốc của màu, chữ, bo góc và nút. Các token cũ bên dưới trỏ về đây để không phải đổi tên khắp nơi. */
+  --surface-indigo: #F7F7FB;
+  --surface-subtle: #F8F8FA;
+  --primary-deep: #0B0B40;
+  --primary-bright: #4F66FC;
+  --primary-bright-on-dark: #8091FD;
+  --primary-tint: #DFE7FB;
+  --primary-wash: #EEF3FF;
+  --ink: #0D0F15;
+  --ink-secondary: #3B3E48;
+  --ink-muted: #686D7C;
+  --ink-subtle: #A3A6B0;
+  --hairline: #E8E8E8;
+  --border-strong: #B1B5C0;
+
   /* ---------- Raw palette (chỉ các bậc đang dùng; bảng đầy đủ ở styleguide) ---------- */
   --white: #FFFFFF;
   --black: #000000;
@@ -20,11 +36,10 @@
   --gray-400: #9CA3AF; --gray-500: #6B7280; --gray-600: #4B5563; --gray-700: #374151;
   --gray-800: #1F2937; --gray-900: #111827; --gray-950: #030712;
 
-  /* Dải "indigo" dựng lại từ hệ màu thương hiệu ([TCP] Brand Book 3.1): Indigo #1F1F6D – Glaucous #8091FD – White.
-     Giữ tên --indigo-* để code không phải đổi. 50–300: tint Glaucous trên nền trắng · 400 = Glaucous · 500–800: pha Glaucous → Indigo · 900 = Indigo. */
-  --indigo-50:  #F5F6FF; --indigo-100: #EBEDFF; --indigo-200: #D9DEFE; --indigo-300: #B9C2FE;
-  --indigo-400: #8091FD; --indigo-500: #545EBC; --indigo-600: #41479F; --indigo-700: #303487;
-  --indigo-800: #272879; --indigo-900: #1F1F6D; --indigo-950: #16164E;
+  /* Dải --indigo-*: giữ tên cũ, giá trị lấy từ TCP Design System v2. #3E3E81 = Primary khi hover (86% Primary + trắng). */
+  --indigo-50:  var(--primary-wash); --indigo-100: var(--primary-tint); --indigo-200: var(--primary-tint); --indigo-300: var(--border-strong);
+  --indigo-400: var(--primary-bright-on-dark); --indigo-500: var(--primary-bright); --indigo-600: #3E3E81; --indigo-700: #3E3E81;
+  --indigo-800: #3E3E81; --indigo-900: #1F1F6D; --indigo-950: var(--primary-deep);
 
   --orange-50: #FFF7ED; --orange-100: #FFEDD5; --orange-400: #FB923C; --orange-500: #F97316;
   --orange-600: #EA580C; --orange-700: #C2410C;
@@ -48,17 +63,17 @@
 
   /* ---------- Semantic · general ---------- */
   --background: #FFFFFF;
-  --foreground: #1F2937;
+  --foreground: var(--ink-secondary);
   --primary: var(--brand-indigo);      /* brand book: Indigo */
-  --primary-foreground: #F9FAFB;
+  --primary-foreground: #FFFFFF;
   --secondary: #F3F4F6;
-  --secondary-foreground: var(--brand-indigo);   /* brand book: Indigo #1F1F6D */
+  --secondary-foreground: var(--ink-secondary);   /* brand book: Indigo #1F1F6D */
   --accent: #F3F4F6;
-  --accent-foreground: #6366F1;
+  --accent-foreground: var(--primary);
   --muted: #F3F4F6;
-  --muted-foreground: var(--brand-grey-4);       /* brand book: bậc xám đậm nhất #58595B */
-  --destructive: #DC2626;
-  --border: #E5E7EB;
+  --muted-foreground: var(--ink-muted);       /* brand book: bậc xám đậm nhất #58595B */
+  --destructive: #DF3500;
+  --border: var(--hairline);
   --input: #FFFFFF;
 
   /* card / popover */
@@ -73,10 +88,10 @@
   --ring-error: #FCA5A5;
 
   /* unofficial (trạng thái tương tác) */
-  --foreground-alt: #374151;
+  --foreground-alt: var(--ink-secondary);
   --ghost: rgba(255,255,255,0.0001);
   --ghost-hover: rgba(0,0,0,0.05);
-  --ghost-foreground: #1F2937;
+  --ghost-foreground: var(--ink);
   --outline: rgba(255,255,255,0.1);
   --outline-hover: rgba(51,65,85,0.033);
   --outline-active: rgba(51,65,85,0.05);
@@ -84,24 +99,24 @@
   --secondary-bg: var(--indigo-50);          /* Button Secondary dùng indigo/50, KHÔNG phải --secondary */
   --secondary-hover: var(--indigo-100);
   --backdrop: rgba(51,65,85,0.6);
-  --destructive-border: #EF4444;
+  --destructive-border: #DF3500;
   --destructive-subtle: #FEF2F2;
-  --destructive-foreground: #DC2626;
+  --destructive-foreground: #DF3500;
   --accent-0: #F9FAFB; --accent-2: #E5E7EB; --accent-3: #D1D5DB;
-  --border-0: #F9FAFB; --border-1: #F3F4F6; --border-3: #D1D5DB; --border-4: #9CA3AF; --border-5: #6B7280;
+  --border-0: #F9FAFB; --border-1: #F3F4F6; --border-3: var(--border-strong); --border-4: var(--ink-muted); --border-5: var(--ink-muted);
 
   /* ---------- Typography ---------- */
-  --font-sans: "Inter", "Helvetica Neue", Arial, Helvetica, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: Menlo, Consolas, "Liberation Mono", monospace;
 
   /* size / line-height / tracking theo typography.json */
-  --h1-size: 48px; --h1-lh: 56px; --h1-ls: -2px;
-  --h2-size: 30px; --h2-lh: 36px; --h2-ls: 0;
-  --h3-size: 24px; --h3-lh: 28px; --h3-ls: 0;
-  --h4-size: 20px; --h4-lh: 24px; --h4-ls: 0;
+  --h1-size: 48px; --h1-lh: 54px; --h1-ls: -1.2px;
+  --h2-size: 36px; --h2-lh: 40px; --h2-ls: -0.8px;
+  --h3-size: 24px; --h3-lh: 28px; --h3-ls: -0.4px;
+  --h4-size: 20px; --h4-lh: 26px; --h4-ls: -0.3px;
   --p-size: 16px;  --p-lh: 24px;  --p-ls: 0;
-  --p-sm-size: 14px; --p-sm-lh: 22px; --p-sm-ls: 0.07px;
-  --p-mini-size: 12px; --p-mini-lh: 16px; --p-mini-ls: 0.18px;
+  --p-sm-size: 15px; --p-sm-lh: 22px; --p-sm-ls: 0;
+  --p-mini-size: 13px; --p-mini-lh: 18px; --p-mini-ls: 0;
 
   /* ---------- Spacing (thang phi tuyến — chọn giá trị gần nhất, không tự đặt) ---------- */
   --space-3: 3px; --space-4: 4px; --space-6: 6px; --space-7: 7px; --space-8: 8px;
@@ -113,13 +128,15 @@
   /* ---------- Radius ---------- */
   --radius-xs: 4px;    /* checkbox, chip nhỏ */
   --radius-sm: 8px;    /* button, input */
-  --radius-10: 10px;   /* rich radio/checkbox (giá trị lẻ có thật trong Figma) */
+  --radius-10: 12px;   /* rich radio/checkbox (giá trị lẻ có thật trong Figma) */
   --radius-12: 12px;   /* progress, alert dialog (giá trị lẻ có thật trong Figma) */
-  --radius-md: 16px;   /* card */
-  --radius-lg: 24px;   /* panel lớn, modal */
+  --radius-md: 12px;   /* card */
+  --radius-lg: 12px;   /* panel lớn, modal */
   --radius-xl: 28px;   /* hero panel */
   --radius-2xl: 40px;
   --radius-3xl: 60px;
+  --radius-item: 6px;  /* dòng trong menu */
+  --radius-cta: 32px;  /* nút */
   --radius-pill: 999px;
   --radius-full: 9999px;
 
@@ -132,12 +149,11 @@
   --shadow-xl:  0px 20px 25px -5px rgba(55,65,81,0.1), 0px 8px 10px rgba(55,65,81,0.1);
   --shadow-2xl: 0px 25px 50px 12px rgba(55,65,81,0.25);
 
-  /* Focus ring: rộng 3px như Figma. Màu gốc --ring-secondary (#F4F4F5) chỉ đạt 1.10:1 trên nền trắng
-     → dùng indigo/500 theo đề xuất trong guidelines/accessibility.md (#1). Đổi lại ở đây nếu Design chốt màu khác. */
-  --focus-ring-width: 3px;
-  --focus-ring-color: var(--indigo-500);
+  /* Focus ring theo DS v2: 2px Primary Bright, cách phần tử 2px. */
+  --focus-ring-width: 2px;
+  --focus-ring-color: var(--primary-bright);
   --focus-ring-error-color: var(--red-500);
-  --focus-ring: 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
+  --focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--focus-ring-color);
   --focus-ring-error: 0 0 0 var(--focus-ring-width) var(--focus-ring-error-color);
 
   /* ---------- Breakpoints (suy luận, chưa có trong Figma) — dùng trong @media bằng số ---------- */
@@ -155,8 +171,8 @@
   --brand-cta-hover: #D9441D;   /* Cam đậm hơn 1 nấc cho hover */
   --brand-cta-foreground: #FFFFFF;
   --brand-highlight: var(--brand-cam);    /* icon nhấn trên trang giới thiệu */
-  --brand-ink: var(--brand-indigo);          /* chữ chàm đậm: tiêu đề, nhãn */
-  --page-bg: #FAFBFF;                 /* nền trang: tint Glaucous rất nhạt (brand book: nền sáng dùng được logo gradient) */
+  --brand-ink: var(--ink);          /* tiêu đề, nhãn: Ink */
+  --page-bg: var(--surface-subtle);                 /* nền trang: Surface Subtle #F8F8FA của DS v2 */
   --header-gradient: linear-gradient(100deg, var(--brand-indigo) 0%, var(--indigo-700) 55%, var(--indigo-500) 100%);   /* gradient Indigo → Glaucous */
   --brand-gradient: linear-gradient(90deg, var(--brand-indigo) 0%, var(--brand-glaucous) 100%);
   --illustration-paper: #FBF5EE;           /* nền giấy của bộ minh họa (lấy mẫu từ hero.jpg) */
@@ -171,6 +187,10 @@
   --persona-gn: #6D4EB5;   /* đặc tả 7.3: #5B4A9E → màu đo từ hình minh họa trang chủ (bộ 18/12), tương phản ≥ 4.5:1 */
   --persona-gm: #4D7B7A;   /* đặc tả 7.3: #1F7A4D → màu đo từ hình minh họa trang chủ (bộ 18/12), tương phản ≥ 4.5:1 */
   --persona-tl: #D83519;   /* đặc tả 7.3: #C23B3B → màu đo từ hình minh họa trang chủ (bộ 18/12), tương phản ≥ 4.5:1 */
+
+  /* Nền nhạt của các ô theo màu chân dung ("Đây chỉ là bề nổi", "Đồng đội ăn ý"): sắc của vòng tròn nền trong hình minh họa,
+     đủ tách khỏi nền trang #F8F8FA; chữ trên nền này dùng màu chân dung pha 24% đen (≥ 4.5:1) */
+  --tint-kt: #DFE3FF; --tint-dh: #D9EEDF; --tint-tp: #FCE9CB; --tint-gn: #E5DEFB; --tint-gm: #D3EBEC; --tint-tl: #FDDFD9;
 
   /* Màu nền banner / khối "Mảnh ghép chiến lược" / ô ảnh đồng đội — dùng ĐÚNG màu chân dung của đặc tả (mục 7.3),
      không lấy mẫu từ ảnh. Giữ tên --banner-* để code không phải đổi. */

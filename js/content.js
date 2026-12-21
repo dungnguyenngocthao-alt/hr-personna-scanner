@@ -36,22 +36,22 @@ window.PERSONAS = {
 /* Bộ câu hỏi — thứ tự lưu trữ (đặc tả 5.1). Thứ tự hiển thị đáp án được xáo mỗi lượt.
    img: minh họa theo nhân vật đã chọn ở bước "Chọn nhân vật" (Figma 265:3450 … 267:3424). */
 window.QUESTIONS = [
-  { q: 'Sáng thứ Hai, việc đầu tiên bạn làm?', img: { female: 'assets/q1-f.webp?v=3', male: 'assets/q1-m.webp?v=2' }, a: {
+  { q: 'Sáng thứ Hai, việc đầu tiên bạn làm?', img: { female: 'assets/q1-f.webp?v=5', male: 'assets/q1-m.webp?v=5' }, a: {
     KT: 'Mở lại kế hoạch dài hạn, xem đang ở đâu', DH: 'Đi một vòng hỏi thăm cả team', TP: 'Thử ngay cái tool mới cuối tuần thấy',
     GN: 'Rà checklist, xem có gì sót', GM: 'Mở dashboard, soi số tuần qua', TL: 'Khuấy động, kéo tinh thần cả phòng lên' } },
-  { q: 'Đồng nghiệp tìm đến bạn nhiều nhất để…', img: { female: 'assets/q2-f.webp?v=2', male: 'assets/q2-m.webp?v=2' }, a: {
+  { q: 'Đồng nghiệp tìm đến bạn nhiều nhất để…', img: { female: 'assets/q2-f.webp?v=5', male: 'assets/q2-m.webp?v=5' }, a: {
     KT: 'Nhờ nhìn bức tranh tổng thể', DH: 'Tâm sự, cần người lắng nghe', TP: 'Hỏi có cách nào mới hơn không',
     GN: 'Chắc chắn làm vậy có đúng luật không', GM: 'Xin số liệu, bằng chứng', TL: 'Rủ làm cho có khí thế' } },
-  { q: 'Trong cuộc họp căng, bạn là người…', img: { female: 'assets/q3-f.webp?v=2', male: 'assets/q3-m.webp?v=2' }, a: {
+  { q: 'Trong cuộc họp căng, bạn là người…', img: { female: 'assets/q3-f.webp?v=5', male: 'assets/q3-m.webp?v=5' }, a: {
     KT: 'Kéo mọi người về mục tiêu lớn', DH: 'Để ý ai đang căng, ai im lặng', TP: 'Ném ra một hướng đi lạ',
     GN: 'Giữ cho đúng nguyên tắc, công bằng', GM: 'Hỏi "căn cứ vào đâu?"', TL: 'Pha trò, kéo năng lượng cả phòng lên' } },
-  { q: 'Điều khiến bạn khó chịu nhất ở chỗ làm?', img: { female: 'assets/q4-f.webp?v=2', male: 'assets/q4-m.webp?v=2' }, a: {
+  { q: 'Điều khiến bạn khó chịu nhất ở chỗ làm?', img: { female: 'assets/q4-f.webp?v=5', male: 'assets/q4-m.webp?v=5' }, a: {
     KT: 'Mọi thứ chắp vá, không hệ thống', DH: 'Người giỏi bị phớt lờ', TP: 'Câu "xưa giờ vẫn vậy mà"',
     GN: 'Làm ẩu, phá luật', GM: 'Quyết định cảm tính, không số liệu', TL: 'Không khí nguội lạnh, ai làm việc nấy' } },
-  { q: 'Một lời khen bạn thầm mong nghe nhất?', img: { female: 'assets/q5-f.webp?v=2', male: 'assets/q5-m.webp?v=2' }, a: {
+  { q: 'Một lời khen bạn thầm mong nghe nhất?', img: { female: 'assets/q5-f.webp?v=5', male: 'assets/q5-m.webp?v=5' }, a: {
     KT: '"Nhờ bạn mà cả tổ chức biết mình đang đi về đâu"', DH: '"Nhờ bạn tôi tin vào mình hơn"', TP: '"Bạn luôn đi trước một bước"',
     GN: '"Có bạn là yên tâm, chẳng lo sai"', GM: '"Số liệu bạn đưa cứu cả quyết định"', TL: '"Đội này đầy lửa là nhờ bạn"' } },
-  { q: 'Điều bạn âm thầm tự hào nhất?', img: { female: 'assets/q6-f.webp?v=2', male: 'assets/q6-m.webp?v=2' }, a: {
+  { q: 'Điều bạn âm thầm tự hào nhất?', img: { female: 'assets/q6-f.webp?v=5', male: 'assets/q6-m.webp?v=5' }, a: {
     KT: 'Xây được thứ chạy bền khi mình đi', DH: 'Là chỗ dựa cho nhiều người', TP: 'Luôn mang về cái mới',
     GN: 'Giữ mọi thứ an toàn, chuẩn mực', GM: 'Đọc được câu chuyện sau con số', TL: 'Thắp được lửa cho cả tập thể' } },
 ];
@@ -62,7 +62,7 @@ window.TEXT = {
   home: {
     title: ['Bạn thuộc', 'hình mẫu HR nào?'],   // dòng 1 màu chàm, dòng 2 tô cam (orange/500)
     lead: 'Mỗi người làm nhân sự đều sở hữu một phong cách riêng trong định hướng và phát triển con người. Cùng TCP tìm hiểu ngay chân dung HR của chính mình qua bài kiểm tra ngắn sau đây.',
-    method: 'Được phát triển dựa trên mô hình vai trò nổi tiếng của Dave Ulrich.',
+    method: ['Được phát triển dựa trên mô hình vai trò nổi tiếng', 'của Dave Ulrich.'],
     // Icon minh họa lấy từ Figma (node 2:2022), kèm một nhãn ngắn
     facts: [
       { img: 'assets/icon-time.svg',    label: '{seconds} giây' },
