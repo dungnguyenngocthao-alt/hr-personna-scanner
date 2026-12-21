@@ -8,6 +8,9 @@ window.CONFIG = {
   EVENT_NAME: 'HRDigest 2026',
   FORM_MODE: 'full',                 // 'full' | 'short'
   MARKETING_CONSENT_TEXT: 'Tôi đồng ý nhận thông tin về các chương trình của Talent Connect Plus qua email.',
+  /* Ô đồng ý thứ 2. [chữ](mã) = link, địa chỉ lấy ở CONSENT_LINKS */
+  DATA_CONSENT_TEXT: 'Bằng việc đăng ký, bạn xác nhận đã đọc và đồng ý với [Chính sách bảo mật](privacy), [Điều khoản sử dụng dữ liệu](terms) của chúng tôi và đối tác tuyển sinh. Cho phép sử dụng dữ liệu nhằm mục đích tư vấn và hỗ trợ học tập.',
+  CONSENT_LINKS: { privacy: 'https://talentconnectplus.edu.vn/chinh-sach-bao-mat', terms: 'https://talentconnectplus.edu.vn/dieu-khoan-su-dung' },
   BOOTH_IDLE_RESET_SECONDS: 90,
   TIME_PROMISE_SECONDS: 60,
   /* Công cụ preview UI (nút "Xem nhanh kết quả", "Điền dữ liệu mẫu"): hiện ở mọi môi trường kèm ghi chú TEXT.devNote.
@@ -102,8 +105,7 @@ window.TEXT = {
     next: 'Tiếp tục',
   },
   form: {
-    eyebrow: 'Gần xong rồi!',
-    title: 'Chân dung của bạn đã sẵn sàng',
+    title: ['Chân dung của bạn', 'đã sẵn sàng'],
     lead: 'Điền thông tin để nhận chân dung.',
     sendNote: 'Bản phân tích đầy đủ sẽ được gửi tới email này.',
     fields: {
@@ -111,7 +113,7 @@ window.TEXT = {
       phone: 'Điện thoại/Zalo', jobTitle: 'Vai trò hiện tại',
     },
     placeholders: {
-      fullName: 'Nguyễn Văn A', email: 'abc@congty.com', company: 'Tên công ty', phone: '0912 345 678',
+      fullName: 'Nhập họ tên của bạn', email: 'Nhập email của bạn', company: 'Tên công ty', phone: 'Nhập số điện thoại của bạn',
     },
     sizePlaceholder: 'Chọn quy mô công ty',
     sizes: [['<50', 'Dưới 50 nhân sự'], ['50-200', '50–200 nhân sự'], ['200-1000', '200–1.000 nhân sự'], ['>1000', 'Trên 1.000 nhân sự']],
@@ -124,6 +126,8 @@ window.TEXT = {
       phone: 'Số điện thoại Việt Nam gồm 10 số, ví dụ 0912 345 678.',
       company: 'Nhập tên công ty.',
       jobTitle: 'Chọn vai trò hiện tại của bạn.',
+      consent: 'Vui lòng đồng ý nhận thông tin để tiếp tục.',
+      dataConsent: 'Vui lòng đồng ý với chính sách và điều khoản để tiếp tục.',
     },
     back: 'Quay lại',
     submit: 'Xem chân dung của tôi',
@@ -148,7 +152,7 @@ window.TEXT = {
     mentorTitle: 'Tìm mentor thế nào',
     stepTitle: 'Một bước nên đi tới',
     questionTitle: 'Câu hỏi mang về',
-    questionArt: { DH: 'assets/card-DH.webp?v=19', KT: 'assets/card-KT.webp?v=18', TP: 'assets/card-TP.webp?v=18', GN: 'assets/card-GN.webp?v=18', GM: 'assets/card-GM.webp?v=18', TL: 'assets/card-TL.webp?v=18' },   // minh họa cho khối "Câu hỏi mang về" (Figma 281:3439 … 281:3453)
+    questionArt: { DH: 'assets/card-DH.webp?v=21', KT: 'assets/card-KT.webp?v=21', TP: 'assets/card-TP.webp?v=21', GN: 'assets/card-GN.webp?v=21', GM: 'assets/card-GM.webp?v=21', TL: 'assets/card-TL.webp?v=21' },   // minh họa cho khối "Câu hỏi mang về" (Figma 281:3439 … 281:3453)
     teammateTitle: 'Đồng đội ăn ý',
     bannerTone: { KT: 'light', DH: 'light', GM: 'light', TL: 'light', GN: 'light', TP: 'light' },   // ảnh banner nền sáng → banner chữ đậm (mặc định: nền tối, chữ trắng)
     tcp: { eyebrow: 'Mảnh ghép chiến lược', title: 'Dành riêng cho bạn', cta: 'Tìm hiểu chương trình', url: 'https://talentconnectplus.edu.vn/' },

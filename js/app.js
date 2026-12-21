@@ -128,7 +128,7 @@
   function renderHome() {
     const H = TEXT.home;
     const cards = ORDER.map(c => `<figure class="cards__item" style="--persona:var(--persona-art-${c.toLowerCase()})">
-        <img ${pic(`assets/card-${c}.webp?v=19`, '(min-width: 1025px) 15vw, (min-width: 641px) 31vw, 260px')} alt="Minh họa ${esc(P[c].name)}" width="720" height="975" loading="lazy">
+        <img ${pic(`assets/card-${c}.webp?v=21`, '(min-width: 1025px) 15vw, (min-width: 641px) 31vw, 260px')} alt="Minh họa ${esc(P[c].name)}" width="720" height="975" loading="lazy">
         <figcaption><b>${esc(P[c].name)}</b><span>${esc(P[c].en)}</span></figcaption>
       </figure>`).join('');
     app.innerHTML = `
@@ -335,6 +335,12 @@
         ${id === 'email' ? `<span class="uline__hint" id="email-hint">${esc(F.sendNote)}</span>` : ''}
         ${err(id)}
       </div>`;
+    const consentLinks = t => esc(t).replace(/\[(.+?)\]\((\w+)\)/g, (_, label, key) => `<a href="${CONFIG.CONSENT_LINKS[key]}" target="_blank" rel="noopener">${label}</a>`);
+    const check = (id, html, on) => `
+      <div class="lead__check">
+        <label class="choice lead__consent"><input type="checkbox" class="checkbox" id="${id}" required aria-required="true" aria-describedby="${id}-err" ${on ? 'checked' : ''}><span>${html}&nbsp;${req}</span></label>
+        ${err(id)}
+      </div>`;
     const select = (id, placeholder, options, required) => `
       <div class="uline">
         <label class="uline__label" for="${id}">${esc(F.fields[id])}${required ? req : ''}</label>
@@ -348,8 +354,7 @@
     <section class="flow lead"><div class="lead__col">
       ${navUp('back', F.back)}
       <div class="lead__head enter">
-        <span class="lead__eyebrow">${esc(F.eyebrow)}</span>
-        <h1 class="h2 lead__title">${esc(F.title)}</h1>
+        <h1 class="h2 lead__title">${esc(F.title[0])}<br><span class="hero__accent">${esc(F.title[1])}</span></h1>
         <p class="p-sm lead__lead">${esc(F.lead)}</p>
       </div>
       <form class="lead__form" id="lead" novalidate>
@@ -359,7 +364,8 @@
         ${short ? '' : select('companySize', F.sizePlaceholder, F.sizes, false)}
         ${short ? '' : input('phone', 'tel', 'autocomplete="tel" inputmode="tel"')}
         ${short ? '' : select('jobTitle', F.rolePlaceholder, F.roles.map(r => [r, r]), true)}
-        <label class="choice lead__consent"><input type="checkbox" class="checkbox" id="consent" ${c.marketingConsent ? 'checked' : ''}><span>${esc(CONFIG.MARKETING_CONSENT_TEXT)}</span></label>
+        ${check('consent', esc(CONFIG.MARKETING_CONSENT_TEXT), c.marketingConsent)}
+        ${check('dataConsent', consentLinks(CONFIG.DATA_CONSENT_TEXT), c.dataConsent)}
         <button type="submit" class="btn btn--cta btn--lg btn--round lead__submit">${esc(F.submit)}</button>
         <p class="p-mini text-muted lead__foot">${esc(F.footnote)}</p>
         ${devTools ? `<button type="button" class="link-btn link-btn--sm lead__demo" id="demo">${esc(F.demo)} <span class="dev-note">${esc(TEXT.devNote)}</span></button>` : ''}
@@ -369,6 +375,7 @@
     if (devTools) document.getElementById('demo').onclick = () => {
       const d = { fullName: 'Nguyễn Thị Lan', email: 'lan.nguyen@congty-mau.vn', company: 'Công ty Mẫu', companySize: '200-1000', phone: '0912 345 678', jobTitle: 'HR Business Partner' };
       Object.entries(d).forEach(([k, v]) => { const el = document.getElementById(k); if (el) { el.value = v; el.dispatchEvent(new Event('change')); } });
+      ['consent', 'dataConsent'].forEach(id => { document.getElementById(id).checked = true; });
     };
     // chữ gợi ý của ô chọn hiển thị màu xám khi chưa chọn
     app.querySelectorAll('.uline__select').forEach(el => { const t = () => el.classList.toggle('is-empty', !el.value); el.addEventListener('change', t); t(); });
@@ -383,6 +390,8 @@
       phone: v => /^(0|\+84)(3|5|7|8|9)\d{8}$/.test(v.replace(/[\s.\-]/g, '')),
       company: v => !!v,
       jobTitle: v => !!v,
+      consent: () => document.getElementById('consent').checked,
+      dataConsent: () => document.getElementById('dataConsent').checked,
     };
     let first = null;
     Object.entries(rules).forEach(([id, ok]) => {
@@ -394,12 +403,14 @@
     });
     icons();
     if (first) { first.focus(); return; }
-    const consent = document.getElementById('consent').checked;
+    const consent = document.getElementById('consent').checked, dataConsent = document.getElementById('dataConsent').checked;
+    const plain = t => t.replace(/\[(.+?)\]\(\w+\)/g, '$1').replace(/\u00a0/g, ' ');   // lưu nguyên văn câu đã hiển thị, bỏ ký hiệu link
     S.contact = {
       email: val('email').toLowerCase().replace(/\s+/g, ''), fullName: val('fullName'), phone: val('phone'),
       company: val('company'), jobTitle: val('jobTitle'), companySize: val('companySize') || null,
       marketingConsent: consent, marketingConsentText: CONFIG.MARKETING_CONSENT_TEXT,
       marketingConsentAt: consent ? new Date().toISOString() : null,
+      dataConsent, dataConsentText: plain(CONFIG.DATA_CONSENT_TEXT), dataConsentAt: dataConsent ? new Date().toISOString() : null,
     };
     S.submittedAt = new Date().toISOString();
     S.result = Scoring.score(S.answers);
@@ -410,7 +421,7 @@
   /* ---------- Thẻ Nhân Vật (Figma 5:3192 … 67:3143) — bố cục bento + banner ---------- */
   const D = window.PERSONA_DETAIL, ESS = window.ESSENCE, FR = window.FRAMES;
   const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');   // `**…**` trong đặc tả = chữ đậm
-  const cut = c => `assets/card-${c}.webp?v=19`;   // thẻ chân dung Figma 265:3428 … 265:3433 (xuất 3x, lưu 720px)
+  const cut = c => `assets/card-${c}.webp?v=21`;   // thẻ chân dung Figma 265:3428 … 265:3433 (xuất 3x, lưu 720px)
   /* Nền khối "Mảnh ghép chiến lược": assets/tcp-{mã}.jpg là vùng chỉ có đồ vật (không có người), cắt sẵn từ PNG gốc
      của banner rồi phóng lên 1600px cho màn retina → không còn vỡ hạt. Điểm neo dọc giữ đúng phần tranh đẹp nhất.
      URL để inline (không qua biến CSS). */

@@ -186,9 +186,8 @@ body { background: var(--page-bg); }
 /* ---------- Form (Figma 5:1179) — ô nhập có khung ---------- */
 .lead { padding-block: var(--space-24) var(--space-40); }
 .lead__head { display: grid; gap: var(--space-4); width: 100%; text-align: center; }
-.lead__eyebrow { font-size: 12px; line-height: 16px; letter-spacing: .6px; font-weight: 700; text-transform: uppercase; color: var(--brand-cam); }
-.lead__title { color: var(--brand-ink); }
-.lead__lead { margin-top: var(--space-12); color: var(--foreground); }
+.lead__title { color: var(--brand-ink); font-weight: 700; }   /* cùng kiểu với tiêu đề hero: đậm 700, dòng 2 màu cam */
+.lead__lead { margin-top: var(--space-6); color: var(--foreground); }   /* 6px: khoảng nhìn thấy trên và dưới dòng này bằng nhau (~21px) */
 .lead__form { display: flex; flex-direction: column; align-items: center; gap: var(--space-16); width: 100%; padding: var(--space-32); background: var(--white); border-radius: var(--radius-lg); }   /* form trong khối trắng, đồng bộ với các khối khác */
 /* Ô nhập theo DS v2 (.field / .text-field / .select): khung 48px, bo 12px, viền Hairline, focus Primary Bright */
 .uline { display: grid; gap: var(--space-8); width: 100%; }
@@ -211,7 +210,13 @@ body { background: var(--page-bg); }
 .uline__select.is-empty { color: var(--muted-foreground); }
 .uline__select option { color: var(--foreground); }
 .uline__hint { font-size: var(--p-mini-size); line-height: var(--p-mini-lh); letter-spacing: var(--p-mini-ls); color: var(--muted-foreground); }
+.lead__check { display: grid; gap: var(--space-6); width: 100%; }
+.lead__check .field__error { padding-left: 30px; }   /* thẳng với chữ, không thẳng ô tick */
 .lead__consent { width: 100%; gap: var(--space-10); }
+.lead__consent > span { text-wrap: pretty; }   /* tránh chữ mồ côi ở dòng cuối */
+.lead__consent a { color: var(--primary-bright); text-decoration: underline; text-underline-offset: 3px; }
+.lead__consent a:hover { color: var(--primary); }
+.lead__consent > .checkbox[aria-invalid="true"] { border-color: var(--destructive); }
 .lead__consent > .checkbox { width: 20px; height: 20px; margin: 1px 0 0; border: 1.5px solid var(--border-strong); box-shadow: none; }   /* DS v2 .box-check */
 .lead__consent > .checkbox:checked { background: var(--primary-bright); border-color: var(--primary-bright); }
 .lead__consent > .checkbox:focus-visible { box-shadow: var(--focus-ring); border-radius: var(--radius-xs); }
