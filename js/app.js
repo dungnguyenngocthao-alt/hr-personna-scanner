@@ -421,7 +421,8 @@
   /* ---------- Thẻ Nhân Vật (Figma 5:3192 … 67:3143) — bố cục bento + banner ---------- */
   const D = window.PERSONA_DETAIL, ESS = window.ESSENCE, FR = window.FRAMES;
   const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');   // `**…**` trong đặc tả = chữ đậm
-  const cut = c => `assets/card-${c}.webp?v=21`;   // thẻ chân dung Figma 265:3428 … 265:3433 (xuất 3x, lưu 720px)
+  /* Thẻ chân dung ở khối Chân dung kép / Đa diện: 1 nhân vật theo giới tính đã chọn (card-XX-f / -m, cùng hình "Câu hỏi mang về") */
+  const cut = c => (((TEXT.result.questionArt || {})[c]) || `assets/card-${c}-{g}.webp?v=1`).replace('{g}', S && S.gender === 'male' ? 'm' : 'f');
   /* Nền khối "Mảnh ghép chiến lược": assets/tcp-{mã}.jpg là vùng chỉ có đồ vật (không có người), cắt sẵn từ PNG gốc
      của banner rồi phóng lên 1600px cho màn retina → không còn vỡ hạt. Điểm neo dọc giữ đúng phần tranh đẹp nhất.
      URL để inline (không qua biến CSS). */
@@ -491,7 +492,8 @@
     const tmText = swap ? md(fill(FR.TEAMMATE_SWAP, { primary: p.name, teammate: P[tm].name, teammateEssence: `**${ESS[tm]}**` }))
       : `<b>${esc(P[tm].name)}</b>, ${esc(p.teammate.line)}`;
 
-    const qArt = (TEXT.result.questionArt || {})[pc];                // minh họa riêng cho "Câu hỏi mang về" (nếu có)
+    const g = S.gender === 'male' ? 'm' : 'f';                       // hình trang kết quả theo nhân vật đã chọn (Nữ mặc định): *-f / *-m
+    const qArt = ((TEXT.result.questionArt || {})[pc] || '').replace('{g}', g);   // minh họa riêng cho "Câu hỏi mang về" (nếu có)
     const A = p.analysis;
     const rest = A.slice(1);                                          // 4 mục phân tích còn lại (mục "Chân dung" A[0] đã bỏ khỏi banner, hiện không hiển thị) — lưới 2×2 cho mọi trường hợp
     const aTile = (a, i, n) => `<article class="tile tile--a${i === n - 1 ? ' tile--dark' : ''}${n % 2 && i === n - 1 ? ' tile--odd' : ''}" style="--span:${n === 4 ? 6 : 12 / n}">
@@ -525,7 +527,7 @@
             <p class="res-banner__en">${esc(p.en)} · ${esc(p.role)}</p>
             <blockquote class="res-banner__quote">${icon('quote')}<span>${esc(p.chatRieng)}</span></blockquote>
           </div>
-          <div class="res-banner__art"><img ${pic(`assets/banner-${pc}.webp?v=14`, '(min-width: 1345px) 1110px, (min-width: 861px) 84vw, 130vw')} alt="Minh họa ${esc(p.name)}" width="1672" height="940" fetchpriority="high"></div>
+          <div class="res-banner__art"><img ${pic(`assets/banner-${pc}-${g}.webp?v=7`, '(min-width: 1345px) 1110px, (min-width: 861px) 84vw, 130vw')} alt="Minh họa ${esc(p.name)}" width="1672" height="940" fetchpriority="high"></div>
         </div>
 
         <div class="bento">
@@ -623,6 +625,8 @@
     el.innerHTML = `<button class="picker__toggle" aria-expanded="false" aria-controls="picker-menu">${icon('layout-grid')} <span>${esc(T.button)} <span class="dev-note">${esc(TEXT.devNote)}</span></span></button>
       <div class="picker__menu" id="picker-menu" role="menu" hidden>
         <p class="picker__title">${esc(T.title)}</p>
+        <p class="picker__group">${esc(T.gender)}</p>
+        <div class="picker__seg" role="radiogroup" aria-label="${esc(T.gender)}">${['female', 'male'].map(id => `<button type="button" role="radio" data-g="${id}" aria-checked="${((S && S.gender) || 'female') === id}">${esc(T[id])}</button>`).join('')}</div>
         <p class="picker__group">${esc(T.single)}</p>
         ${CASES.map((c, i) => `${i === 6 ? '<p class="picker__group">Kép · Đa diện</p>' : ''}<button role="menuitem" data-case="${i}">${c.code ? `<i style="background:${color(c.code)}"></i>` : `<i class="multi"></i>`}${esc(label(c))}</button>`).join('')}
       </div>`;
@@ -632,10 +636,14 @@
     btn.onclick = () => open(menu.hidden);
     document.addEventListener('click', e => { if (!el.contains(e.target)) open(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });
+    let pickG = (S && S.gender) || 'female';
     menu.addEventListener('click', e => {
+      const sg = e.target.closest('[data-g]');
+      if (sg) { pickG = sg.dataset.g; menu.querySelectorAll('[data-g]').forEach(x => x.setAttribute('aria-checked', x === sg)); return; }
       const b = e.target.closest('[data-case]'); if (!b) return;
       if (!S) newAttempt();
       const c = CASES[b.dataset.case];
+      S.gender = pickG;
       S.answers = [...c.answers]; S.result = Scoring.score(S.answers); S.screen = 'result';
       S.contact = S.contact || { email: 'ban@congty.vn' };
       save(); open(false); go();

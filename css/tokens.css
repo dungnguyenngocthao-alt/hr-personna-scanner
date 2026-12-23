@@ -113,16 +113,16 @@
   --h1-size: 48px; --h1-lh: 54px; --h1-ls: -1.2px;
   --h2-size: 36px; --h2-lh: 40px; --h2-ls: -0.8px;
   --h3-size: 24px; --h3-lh: 28px; --h3-ls: -0.4px;
-  --h4-size: 20px; --h4-lh: 26px; --h4-ls: -0.3px;
-  --p-size: 16px;  --p-lh: 24px;  --p-ls: 0;
-  --p-sm-size: 15px; --p-sm-lh: 22px; --p-sm-ls: 0;
+  --h4-size: 22px; --h4-lh: 28px; --h4-ls: 0;         /* DS v2 Title 22/600; dòng 28 (thay 24) để chữ tiếng Việt có dấu 2 dòng không dính nhau */
+  --p-size: 18px;  --p-lh: 26px;  --p-ls: 0;          /* DS v2 Body-lg — thân bài (website TCP: body 18px) */
+  --p-sm-size: 16px; --p-sm-lh: 24px; --p-sm-ls: 0;   /* DS v2 Body — chữ trong các ô, đáp án */
   --p-mini-size: 13px; --p-mini-lh: 18px; --p-mini-ls: 0;
 
-  /* ---------- Spacing (thang phi tuyến — chọn giá trị gần nhất, không tự đặt) ---------- */
-  --space-3: 3px; --space-4: 4px; --space-6: 6px; --space-7: 7px; --space-8: 8px;
-  --space-10: 10px; --space-12: 12px; --space-15: 15px; --space-16: 16px; --space-19: 19px;
-  --space-20: 20px; --space-21: 21px; --space-24: 24px; --space-25: 25px; --space-32: 32px;
-  --space-40: 40px; --space-48: 48px; --space-60: 60px; --space-80: 80px; --space-88: 88px;
+  /* ---------- Spacing — DS v2: lưới 4px (4 · 8 · 12 · 16 · 24 · 32 · 64…); các bậc lẻ cũ (3, 6, 7, 10, 15, 19, 21, 25, 60) đã quy về bậc 4px gần nhất, giữ tên biến để code không phải đổi (thang phi tuyến — chọn giá trị gần nhất, không tự đặt) ---------- */
+  --space-3: 4px; --space-4: 4px; --space-6: 8px; --space-7: 8px; --space-8: 8px;
+  --space-10: 12px; --space-12: 12px; --space-15: 16px; --space-16: 16px; --space-19: 20px;
+  --space-20: 20px; --space-21: 20px; --space-24: 24px; --space-25: 24px; --space-32: 32px;
+  --space-40: 40px; --space-48: 48px; --space-60: 64px; --space-80: 80px; --space-88: 88px;
   --space-96: 96px; --space-120: 120px;
 
   /* ---------- Radius ---------- */

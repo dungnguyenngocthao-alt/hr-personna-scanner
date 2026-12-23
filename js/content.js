@@ -152,7 +152,7 @@ window.TEXT = {
     mentorTitle: 'Tìm mentor thế nào',
     stepTitle: 'Một bước nên đi tới',
     questionTitle: 'Câu hỏi mang về',
-    questionArt: { DH: 'assets/card-DH.webp?v=21', KT: 'assets/card-KT.webp?v=21', TP: 'assets/card-TP.webp?v=21', GN: 'assets/card-GN.webp?v=21', GM: 'assets/card-GM.webp?v=21', TL: 'assets/card-TL.webp?v=21' },   // minh họa cho khối "Câu hỏi mang về" (Figma 281:3439 … 281:3453)
+    questionArt: { KT: 'assets/card-KT-{g}.webp?v=2', DH: 'assets/card-DH-{g}.webp?v=2', TP: 'assets/card-TP-{g}.webp?v=2', GN: 'assets/card-GN-{g}.webp?v=2', GM: 'assets/card-GM-{g}.webp?v=2', TL: 'assets/card-TL-{g}.webp?v=2' },   // "Câu hỏi mang về" theo nhân vật đã chọn: {g} = f (Nữ) | m (Nam)
     teammateTitle: 'Đồng đội ăn ý',
     bannerTone: { KT: 'light', DH: 'light', GM: 'light', TL: 'light', GN: 'light', TP: 'light' },   // ảnh banner nền sáng → banner chữ đậm (mặc định: nền tối, chữ trắng)
     tcp: { eyebrow: 'Mảnh ghép chiến lược', title: 'Dành riêng cho bạn', cta: 'Tìm hiểu chương trình', url: 'https://talentconnectplus.edu.vn/' },
@@ -178,7 +178,7 @@ window.TEXT = {
       'Costa, P. T., & McCrae, R. R. (1992). Revised NEO Personality Inventory (Five-Factor Model).',
     ],
     /* Bộ chọn nhanh để duyệt 10 trường hợp kết quả — công cụ nội bộ (xem CONFIG.DEV_TOOLS). */
-    picker: { button: 'Xem nhanh kết quả', title: 'Chọn trường hợp kết quả', single: 'Chân dung rõ nét', double1: 'Kép · 1 chính 1 phụ', double2: 'Kép · 2 bằng điểm', multi3: 'Đa diện · 3 bằng điểm', multi6: 'Đa diện · 6 bằng điểm' },
+    picker: { female: 'Nữ', male: 'Nam', gender: 'Nhân vật', button: 'Xem nhanh kết quả', title: 'Chọn trường hợp kết quả', single: 'Chân dung rõ nét', double1: 'Kép · 1 chính 1 phụ', double2: 'Kép · 2 bằng điểm', multi3: 'Đa diện · 3 bằng điểm', multi6: 'Đa diện · 6 bằng điểm' },
   },
   reset: {
     button: 'Lượt mới',

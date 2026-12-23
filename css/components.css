@@ -14,7 +14,8 @@ body {
   font-family: var(--font-sans);
   font-size: var(--p-size);
   line-height: var(--p-lh);
-  -webkit-font-smoothing: antialiased;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;   /* như website TCP */
+  font-kerning: normal; font-feature-settings: "kern" 1, "liga" 1; text-rendering: optimizeLegibility;   /* bật kerning + chữ ghép của Plus Jakarta Sans */
 }
 img { max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -46,7 +47,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   :root {
     --display-size: 40px; --display-lh: 44px; --display-ls: -1.5px;
     --h1-size: 30px; --h1-lh: 36px; --h1-ls: -0.6px;
-    --h2-size: 24px; --h2-lh: 30px; --h2-ls: -0.4px;
+    --h2-size: 28px; --h2-lh: 34px; --h2-ls: -0.53px;   /* website TCP mobile: .s-title 28/33 */
+    --h4-size: 20px; --h4-lh: 26px;
+    --p-size: 16px; --p-lh: 26px;        /* website TCP mobile: thân bài 16/25–26 */
+    --p-sm-size: 15px; --p-sm-lh: 22px;  /* Body-sm */
   }
 }
 

@@ -288,7 +288,7 @@ body { background: var(--page-bg); }
   .intro__cta { width: 100%; }
   .hero { --hero-rhythm: var(--space-16); }   /* mobile: các cụm hero sát hơn desktop (24px) */
   /* Cỡ chữ mobile theo thang design system: tiêu đề dùng H1 mobile (32/38, token tự đổi ≤640px), body P-sm 14px, chú thích P-mini */
-  .hero__lead { font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); }
+  .hero__lead { font-size: var(--p-size); line-height: var(--p-lh); letter-spacing: var(--p-ls); }   /* thân bài Body-lg (website TCP .slide-copy p: 18px; mobile 16px) */
   .hero__method { font-size: var(--p-mini-size); line-height: var(--p-mini-lh); letter-spacing: var(--p-mini-ls); }   /* chú thích, cùng cỡ dòng *Các thông tin… */
   .res__top .logo { font-size: 16px; }   /* logo chữ: không thuộc thang chữ */
   .cards__item figcaption b { font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); }
@@ -339,7 +339,7 @@ body { background: var(--page-bg); }
   .hero__grid.home-block { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
   .hero__art img { height: 100%; object-fit: cover; object-position: 50% 55%; }   /* ảnh cảnh phủ kín khối, cao bằng khối chữ */
   .hero__copy { padding: var(--space-32) var(--space-40); }
-  .hero__lead { font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); }
+  .hero__lead { font-size: var(--p-size); line-height: var(--p-lh); letter-spacing: var(--p-ls); }   /* thân bài Body-lg (website TCP .slide-copy p: 18px; mobile 16px) */
   .hero__method { font-size: var(--p-mini-size); line-height: var(--p-mini-lh); letter-spacing: var(--p-mini-ls); }
   .facts { gap: var(--space-32); }
   .fact__icon { width: 32px; height: 38px; }

@@ -248,6 +248,10 @@
   background: none; cursor: pointer; text-align: left; color: var(--foreground); font: 400 var(--p-sm-size)/var(--p-sm-lh) var(--font-sans);
 }
 .picker__menu button:hover, .picker__menu button:focus-visible { background: var(--indigo-50); outline: none; }
+/* Chọn nhân vật Nữ/Nam cho bản xem nhanh */
+.picker__seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 8px 4px; padding: 4px; border-radius: 9999px; background: var(--indigo-50); }
+.picker__menu .picker__seg button { justify-content: center; border-radius: 9999px; padding: 4px 8px; font-weight: 600; }
+.picker__menu .picker__seg button[aria-checked="true"] { background: var(--brand-indigo, #1F1F6D); color: #fff; }
 .picker__menu i { flex: none; width: 10px; height: 10px; border-radius: var(--radius-full); }
 .picker__menu i.multi { background: conic-gradient(var(--persona-kt) 0 60deg, var(--persona-dh) 0 120deg, var(--persona-tp) 0 180deg, var(--persona-gn) 0 240deg, var(--persona-gm) 0 300deg, var(--persona-tl) 0); }
 

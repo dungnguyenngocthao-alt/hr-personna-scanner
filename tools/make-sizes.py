@@ -9,6 +9,8 @@ for c in ('KT', 'DH', 'TP', 'GN', 'GM', 'TL'):
     JOBS[f'card-{c}'] = (240, 400, 800)
     JOBS[f'banner-{c}'] = (900, 1300, 1800, 2400)
     JOBS[f'mate-{c}'] = (500, 900)   # hình đã tách nền cho thẻ "Đồng đội ăn ý"
+    for g in 'fm':   # trang kết quả theo nhân vật đã chọn: -f (Nữ) / -m (Nam)
+        JOBS[f'card-{c}-{g}'] = (240, 400, 800); JOBS[f'banner-{c}-{g}'] = (900, 1300, 1800, 2400)
 for i in range(1, 7):
     for g in 'fm': JOBS[f'q{i}-{g}'] = (300, 560, 900)
 for name, widths in JOBS.items():
