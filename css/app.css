@@ -46,7 +46,7 @@ body { background: var(--page-bg); }
 
 /* Hero — 3 thông tin nằm ngoài khung: icon Figma tô cam (mask), nhãn chàm bên dưới */
 .facts { display: flex; justify-content: flex-start; width: 100%; gap: var(--space-48); margin-bottom: 0; padding: 0; list-style: none; }   /* desktop: căn trái */
-.fact { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); text-align: left; }
+.fact { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); text-align: center; }   /* icon canh giữa trên chữ ở mọi khổ */
 .fact__icon {
   width: 44px; height: 52px; background-color: var(--brand-cam);
   -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
