@@ -279,6 +279,9 @@
   .bento > .tile--question, .bento > .q-art,
   .bento > .tile--radar, .bento > .bento__stack:has(.tile--teaser), .bento > .tile--teaser-lg, .bento > .tile--mate, .bento > .tile--half, .bento > .tile--a { grid-column: 1 / -1; }
   .bento__sub { grid-template-columns: 1fr; }   /* tablet dọc / mobile: 4 mục phân tích mỗi mục một hàng */
+  .tile--question { justify-items: center; text-align: center; }   /* tablet dọc / điện thoại: "Câu hỏi mang về" canh giữa, hình nằm ngay dưới */
+  .tile--question .tile__q-label { justify-self: center; }
+  .tile--question .tile__q { margin-inline: auto; }
 }
 @media (max-width: 640px) {
   .res__body { gap: var(--space-16); padding-bottom: var(--space-48); }
