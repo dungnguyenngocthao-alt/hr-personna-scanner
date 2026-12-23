@@ -65,7 +65,7 @@ window.TEXT = {
   home: {
     title: ['Bạn thuộc', 'hình mẫu HR nào?'],   // dòng 1 màu chàm, dòng 2 tô cam (orange/500)
     lead: 'Mỗi người làm nhân sự đều sở hữu một phong cách riêng trong định hướng và phát triển con người. Cùng TCP tìm hiểu ngay chân dung HR của chính mình qua bài kiểm tra ngắn sau đây.',
-    method: ['Được phát triển dựa trên mô hình vai trò nổi tiếng', 'của Dave Ulrich.'],
+    method: ['Được phát triển dựa trên mô hình vai trò nổi tiếng', 'của Dave Ulrich.'],   //  : không tách "nổi tiếng" và "của Dave Ulrich" khi xuống dòng
     // Icon minh họa lấy từ Figma (node 2:2022), kèm một nhãn ngắn
     facts: [
       { img: 'assets/icon-time.svg',    label: '{seconds} giây' },

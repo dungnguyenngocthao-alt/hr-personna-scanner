@@ -16,7 +16,7 @@ body { background: var(--page-bg); }
 .hero__logo { padding-top: var(--space-32); }
 /* Minh họa căn đỉnh với tiêu đề (không cùng hàng logo) */
 .hero__grid { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: var(--space-40); align-items: start; padding-block: var(--space-20) var(--space-24); }
-.hero__copy { position: relative; z-index: 1; display: grid; gap: 0; justify-items: start; min-width: 0; max-width: 460px; }
+.hero__copy { container-type: inline-size; position: relative; z-index: 1; display: grid; gap: 0; justify-items: start; min-width: 0; max-width: 460px; }
 /* Nhịp dọc đều: mọi cụm (tiêu đề · mô tả · ghi chú · 3 icon · lời mời · nút) cách nhau đúng --hero-rhythm — 24px máy tính, 20px tablet/điện thoại */
 .hero { --hero-rhythm: var(--space-24); }
 .hero__lead, .hero__method, .facts, .intro { margin-top: var(--hero-rhythm); }
@@ -26,10 +26,8 @@ body { background: var(--page-bg); }
 .hero__title { color: var(--brand-ink); }
 .hero__accent { color: var(--brand-cam); white-space: nowrap; }
 .hero__lead { color: var(--ink-secondary); }
-.hero__method span { display: inline-block; }   /* hết chỗ thì xuống dòng đúng giữa 2 cụm: "…nổi tiếng / của Dave Ulrich." */
-@media (max-width: 389px) { .hero__method { text-wrap: balance; } .hero__method span { display: inline; } }   /* điện thoại hẹp: cụm đầu không đủ chỗ → tự chia 2 dòng cân nhau */
 /* .hero__method: khoảng cách lấy theo --hero-rhythm ở trên */
-.hero__method { font-size: 14px; line-height: 23px; letter-spacing: 0.3px;   /* chú thích: một cỡ cho mọi khổ, dòng và chữ thoáng, */
+.hero__method { font-size: var(--p-size); line-height: var(--p-lh); letter-spacing: var(--p-ls);   /* cùng cỡ chữ thân bài */   /* chú thích: một cỡ cho mọi khổ, dòng và chữ thoáng, */
   font-style: italic; color: var(--ink-muted); }
 .hero__art { justify-self: center; width: 100%; min-width: 0; }
 .hero__art img {
@@ -369,7 +367,7 @@ body { background: var(--page-bg); }
 .cards__dot.is-active { width: 24px; background: var(--primary-bright); }
 .cards__dot:focus-visible { box-shadow: var(--focus-ring); }
 @media (prefers-reduced-motion: reduce) { .cards__dot { transition: none; } }
-.home-disclaimer { margin-top: var(--space-12); font-size: 14px; line-height: 23px; letter-spacing: 0.3px; }   /* cùng cỡ dòng "Được phát triển…" (14px) */
+.home-disclaimer { margin-top: var(--space-12); font-size: var(--p-size); line-height: var(--p-lh); letter-spacing: var(--p-ls); }   /* cùng cỡ chữ thân bài */
 @media (max-width: 1024px) { .home-disclaimer { text-align: center; } }   /* tablet, điện thoại: canh giữa như hàng chấm và nút chuyển ảnh bên trên */
 
 @media (max-width: 1024px) {
@@ -419,3 +417,6 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
 }
 @media (max-width: 359px) { .facts { gap: var(--space-4); } .fact__text { font-size: 15px; } }   /* 320–340px: 3 cụm vừa một hàng, không kéo giãn khung */   /* đặt cuối file để thắng các rule ≤640px */
+/* Dòng "Được phát triển…": khung đủ rộng cho cả cụm đầu thì ngắt đúng sau "nổi tiếng" (2 dòng); khung hẹp thì để câu tự xuống dòng (tránh thành 3 dòng) */
+.hero__method { text-wrap: pretty; }
+@container (min-width: 424px) { .hero__method span { display: inline-block; } }   /* 424px = bề rộng cụm đầu ở cỡ 18px */
