@@ -13,7 +13,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   font-size: var(--p-size);
-  line-height: var(--p-lh);
+  line-height: var(--p-lh); letter-spacing: var(--p-ls);
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;   /* như website TCP */
   font-kerning: normal; font-feature-settings: "kern" 1, "liga" 1; text-rendering: optimizeLegibility;   /* bật kerning + chữ ghép của Plus Jakarta Sans */
 }
@@ -31,7 +31,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .h2 { font-size: var(--h2-size); line-height: var(--h2-lh); letter-spacing: var(--h2-ls); }
 .h3 { font-size: var(--h3-size); line-height: var(--h3-lh); letter-spacing: var(--h3-ls); }
 .h4 { font-size: var(--h4-size); line-height: var(--h4-lh); letter-spacing: var(--h4-ls); }
-.p      { margin: 0; font-size: var(--p-size); line-height: var(--p-lh); }
+.p      { margin: 0; font-size: var(--p-size); line-height: var(--p-lh); letter-spacing: var(--p-ls); }
 .p-sm   { margin: 0; font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); }
 .p-mini { margin: 0; font-size: var(--p-mini-size); line-height: var(--p-mini-lh); letter-spacing: var(--p-mini-ls); }
 .p, .p-sm, .p-mini, .mate__body { text-wrap: pretty; }   /* tránh chữ mồ côi ở dòng cuối */
@@ -46,13 +46,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 640px) {
   :root {
     --display-size: 40px; --display-lh: 44px; --display-ls: -1.5px;
-    --h1-size: 30px; --h1-lh: 36px; --h1-ls: -0.6px;
-    --h2-size: 28px; --h2-lh: 34px; --h2-ls: -0.53px;   /* website TCP mobile: .s-title 28/33 */
-    --h4-size: 20px; --h4-lh: 26px;
+    --h1-size: 32px; --h1-lh: 40px; --h1-ls: 0;
+    --h2-size: 30px; --h2-lh: 38px; --h2-ls: 0;
+    --h3-size: 24px; --h3-lh: 32px;
+    --h4-size: 20px; --h4-lh: 28px;
     --p-size: 16px; --p-lh: 26px;        /* website TCP mobile: thân bài 16/25–26 */
-    --p-sm-size: 15px; --p-sm-lh: 22px;  /* Body-sm */
+    --p-sm-size: 15px; --p-sm-lh: 24px;  /* Body-sm */
   }
 }
+@media (max-width: 359px) { :root { --h2-size: 26px; --h2-lh: 34px; } }   /* điện thoại rất hẹp (320–340): "hình mẫu HR nào?" không xuống dòng nên cần nhỏ lại để vừa khung */
 
 /* ---------- Icon (Lucide) ---------- */
 .icon, svg.lucide { width: 16px; height: 16px; stroke-width: 2; flex: none; }
@@ -64,7 +66,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   min-height: 40px; padding: 0 var(--space-16);   /* DS v2 btn-md */
   border: 1px solid var(--_bd); border-radius: var(--radius-cta);
   background: var(--_bg); color: var(--_fg);
-  font-size: 16px; line-height: 22px; letter-spacing: -0.04px; font-weight: 600;
+  font-size: 16px; line-height: 22px; letter-spacing: 0.1px; font-weight: 600;
   text-decoration: none; cursor: pointer; white-space: nowrap;
   transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
 }
@@ -99,7 +101,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn--xl .icon, .btn--xl svg.lucide { width: 20px; height: 20px; }
 .btn--block { width: 100%; }
 /* DS v2: trên điện thoại mọi nút dùng cỡ md (40px, chữ 16px/600) */
-@media (max-width: 767px) { .btn--lg { min-height: 40px; padding: 0 var(--space-16); font-size: 16px; line-height: 22px; letter-spacing: -0.04px; font-weight: 600; } }
+@media (max-width: 767px) { .btn--lg { min-height: 40px; padding: 0 var(--space-16); font-size: 16px; line-height: 22px; letter-spacing: 0.1px; font-weight: 600; } }
 
 /* ---------- Icon Button (icon-button.md) ---------- */
 .btn.icon-btn { padding: 0; width: 40px; min-height: 40px; border-radius: 50%; }

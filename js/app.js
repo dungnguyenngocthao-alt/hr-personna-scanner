@@ -104,7 +104,7 @@
     // Dải thẻ đã ló ra mà người xem không cuộn: hiện sau khi hero chạy xong, không để khoảng trắng trống
     track && setTimeout(() => { if (track.isConnected && track.getBoundingClientRect().top < innerHeight - 60) deal(); }, 1200);
     // Chốt an toàn: observer không phản hồi (tab nền, webview không vẽ khung hình…) thì bỏ hiệu ứng, nội dung hiện hết
-    setTimeout(() => { if (!alive) { io.disconnect(); cardsIO?.disconnect(); els.forEach(el => el.classList.remove('reveal')); } }, 1500);
+    setTimeout(() => { if (!alive) { io.disconnect(); cardsIO?.disconnect(); els.forEach(el => el.classList.remove('reveal', 'reveal--slow')); } }, 1500);
   }
   /* Chuyển màn kiểu "lướt": màn cũ trượt ra, màn mới trượt vào theo hướng cuộn (đi tới = lên, lùi lại = xuống).
      Dùng View Transitions khi trình duyệt hỗ trợ; nếu không thì chỉ trượt màn mới vào. */

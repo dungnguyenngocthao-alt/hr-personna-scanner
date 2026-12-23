@@ -109,14 +109,14 @@
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: Menlo, Consolas, "Liberation Mono", monospace;
 
-  /* size / line-height / tracking theo typography.json */
-  --h1-size: 48px; --h1-lh: 54px; --h1-ls: -1.2px;
-  --h2-size: 36px; --h2-lh: 40px; --h2-ls: -0.8px;
-  --h3-size: 24px; --h3-lh: 28px; --h3-ls: -0.4px;
-  --h4-size: 22px; --h4-lh: 28px; --h4-ls: 0;         /* DS v2 Title 22/600; dòng 28 (thay 24) để chữ tiếng Việt có dấu 2 dòng không dính nhau */
-  --p-size: 18px;  --p-lh: 26px;  --p-ls: 0;          /* DS v2 Body-lg — thân bài (website TCP: body 18px) */
-  --p-sm-size: 16px; --p-sm-lh: 24px; --p-sm-ls: 0;   /* DS v2 Body — chữ trong các ô, đáp án */
-  --p-mini-size: 13px; --p-mini-lh: 18px; --p-mini-ls: 0;
+  /* size / line-height / tracking — 23/12: tiêu đề tăng 1 bậc theo DS v2, dòng giãn ~1.5–1.6 lần cỡ chữ (tiếng Việt có dấu cần thoáng), chữ giãn nhẹ: tiêu đề 0 (trước -0.8 → -1.2px), thân bài +0.15–0.2px */
+  --h1-size: 48px; --h1-lh: 58px; --h1-ls: -0.2px;
+  --h2-size: 40px; --h2-lh: 50px; --h2-ls: 0;     /* DS v2 Display-sm 40 */
+  --h3-size: 28px; --h3-lh: 36px; --h3-ls: 0;
+  --h4-size: 22px; --h4-lh: 32px; --h4-ls: 0;         /* DS v2 Title 22/600; dòng 28 (thay 24) để chữ tiếng Việt có dấu 2 dòng không dính nhau */
+  --p-size: 18px;  --p-lh: 29px;  --p-ls: 0.2px;          /* DS v2 Body-lg — thân bài (website TCP: body 18px) */
+  --p-sm-size: 16px; --p-sm-lh: 26px; --p-sm-ls: 0.15px;   /* DS v2 Body — chữ trong các ô, đáp án */
+  --p-mini-size: 13px; --p-mini-lh: 20px; --p-mini-ls: 0.15px;
 
   /* ---------- Spacing — DS v2: lưới 4px (4 · 8 · 12 · 16 · 24 · 32 · 64…); các bậc lẻ cũ (3, 6, 7, 10, 15, 19, 21, 25, 60) đã quy về bậc 4px gần nhất, giữ tên biến để code không phải đổi (thang phi tuyến — chọn giá trị gần nhất, không tự đặt) ---------- */
   --space-3: 4px; --space-4: 4px; --space-6: 8px; --space-7: 8px; --space-8: 8px;

@@ -37,7 +37,7 @@
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(90deg, rgba(10,8,30,.42) 0%, rgba(10,8,30,.22) 38%, rgba(10,8,30,0) 60%);
 }
-.res-banner__copy { display: grid; gap: var(--space-16); justify-items: start; min-width: 0; max-width: 500px; }
+.res-banner__copy { display: grid; gap: var(--space-16); justify-items: start; min-width: 0; max-width: 440px; }   /* 440px: câu trích dẫn không lấn vào hình bên phải */
 .res-banner__pill {
   padding: var(--space-4) var(--space-12); border-radius: var(--radius-full); background: var(--brand-cam); color: var(--white);
   font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); font-weight: 500;
@@ -46,7 +46,7 @@
 .res-banner__en { margin: calc(-1 * var(--space-8)) 0 0; font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); font-style: italic; color: rgba(255,255,255,.85); }
 .res-banner__quote {
   margin: var(--space-8) 0 0; display: flex; gap: var(--space-12); align-items: flex-start;
-  font-size: var(--h3-size); line-height: var(--h3-lh); letter-spacing: var(--h3-ls); font-weight: 500; text-wrap: pretty;
+  font-size: var(--h4-size); line-height: var(--h4-lh); letter-spacing: var(--h4-ls);   /* 22px (trước 28px): gọn, không đụng hình */ font-weight: 500; text-wrap: pretty;
 }
 .res-banner__quote svg.lucide { flex: none; width: 28px; height: 28px; margin-top: 2px; transform: scaleX(-1); color: var(--white); fill: var(--white); stroke-width: 0; }
 
@@ -275,7 +275,7 @@
   .res-banner::after { background: linear-gradient(180deg, rgba(10,8,30,0) 30%, rgba(10,8,30,.38) 100%); }
   .res-banner__art { position: relative; z-index: auto; width: auto; aspect-ratio: 16 / 9; order: -1; }
   .res-banner__art img { object-position: 70% 40%; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
-  .res-banner__copy { max-width: none; padding: var(--space-8) var(--space-32) var(--space-32); }
+  .res-banner__copy { max-width: none; padding: var(--space-32); }   /* hình trên, chữ dưới: trên = dưới = 32px */
   .bento > .tile--question, .bento > .q-art,
   .bento > .tile--radar, .bento > .bento__stack:has(.tile--teaser), .bento > .tile--teaser-lg, .bento > .tile--mate, .bento > .tile--half, .bento > .tile--a { grid-column: 1 / -1; }
   .bento__sub { grid-template-columns: 1fr; }   /* tablet dọc / mobile: 4 mục phân tích mỗi mục một hàng */
@@ -285,7 +285,7 @@
   .res-banner { border-radius: var(--radius-md); }
   .res-banner__art { aspect-ratio: 4 / 3; }
   .res-banner__art img { object-position: 72% 40%; }
-  .res-banner__copy { padding: 0 var(--space-20) var(--space-24); gap: var(--space-12); }
+  .res-banner__copy { padding: var(--space-24) var(--space-20); gap: var(--space-12); }   /* trên = dưới = 24px */
   .res-banner__name { font-size: var(--h2-size); line-height: var(--h2-lh); letter-spacing: var(--h2-ls); }
   .res-banner__quote svg.lucide { width: 22px; height: 22px; }
   .bento { grid-template-columns: 1fr; gap: var(--space-16); }
@@ -330,6 +330,7 @@
 }
 .res-banner--light .res-banner__name { text-shadow: none; color: color-mix(in srgb, var(--pc) 72%, #0b0a1f); }   /* tên chân dung: tông đậm giống ô "Điều ít ai dám nói với bạn" (.tile--dark) */
 .res-banner--light .res-banner__en { color: var(--pc-deep); opacity: .75; }
+@media (min-width: 861px) { .res[data-pc="DH"] .res-banner--light .res-banner__art img { -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 10%, #000 36%); mask-image: linear-gradient(90deg, transparent 0%, transparent 10%, #000 36%); } }   /* Đồng Hành: đuôi mũi tên dài sang trái → mờ dần sớm hơn để không đụng câu trích dẫn */
 .res-banner--light .res-banner__quote svg.lucide { color: var(--pc); fill: var(--pc); }
 @media (max-width: 860px) {
   .res-banner--light::after { display: none; }

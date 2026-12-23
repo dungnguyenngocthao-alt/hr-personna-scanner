@@ -17,9 +17,9 @@ body { background: var(--page-bg); }
 /* Minh họa căn đỉnh với tiêu đề (không cùng hàng logo) */
 .hero__grid { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: var(--space-40); align-items: start; padding-block: var(--space-20) var(--space-24); }
 .hero__copy { position: relative; z-index: 1; display: grid; gap: 0; justify-items: start; min-width: 0; max-width: 460px; }
-/* Nhịp dọc đều: 4 cụm (tiêu đề · mô tả + chú thích · 3 icon · lời mời + nút) cách nhau --hero-rhythm; chú thích đi sát mô tả */
+/* Nhịp dọc đều: mọi cụm (tiêu đề · mô tả · ghi chú · 3 icon · lời mời · nút) cách nhau đúng --hero-rhythm — 24px máy tính, 20px tablet/điện thoại */
 .hero { --hero-rhythm: var(--space-24); }
-.hero__lead, .facts, .intro { margin-top: var(--hero-rhythm); }
+.hero__lead, .hero__method, .facts, .intro { margin-top: var(--hero-rhythm); }
 .hero__pill { margin-bottom: var(--space-4); --_bg: var(--indigo-100); --_fg: var(--indigo-900); }   /* tag pill nền indigo/100, chữ indigo/900 */
 .logo--hero { font-size: 20px; gap: var(--space-10); }
 .logo--hero .logo__mark { width: 48px; }
@@ -28,7 +28,9 @@ body { background: var(--page-bg); }
 .hero__lead { color: var(--ink-secondary); }
 .hero__method span { display: inline-block; }   /* hết chỗ thì xuống dòng đúng giữa 2 cụm: "…nổi tiếng / của Dave Ulrich." */
 @media (max-width: 389px) { .hero__method { text-wrap: balance; } .hero__method span { display: inline; } }   /* điện thoại hẹp: cụm đầu không đủ chỗ → tự chia 2 dòng cân nhau */
-.hero__method { margin-top: var(--space-4); font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); font-style: italic; color: var(--ink-muted); }
+/* .hero__method: khoảng cách lấy theo --hero-rhythm ở trên */
+.hero__method { font-size: 14px; line-height: 22px; letter-spacing: 0.2px;   /* chú thích: một cỡ cho mọi khổ, dòng và chữ thoáng, */
+  font-style: italic; color: var(--ink-muted); }
 .hero__art { justify-self: center; width: 100%; min-width: 0; }
 .hero__art img {
   display: block; width: 100%; height: auto; object-fit: contain;
@@ -46,13 +48,13 @@ body { background: var(--page-bg); }
 .facts { display: flex; justify-content: flex-start; width: 100%; gap: var(--space-48); margin-bottom: 0; padding: 0; list-style: none; }   /* desktop: căn trái */
 .fact { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); text-align: left; }
 .fact__icon {
-  width: 40px; height: 48px; background-color: var(--brand-cam);
+  width: 44px; height: 52px; background-color: var(--brand-cam);
   -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }
-.fact__text { font-size: var(--p-sm-size); line-height: var(--p-sm-lh); font-weight: 600; letter-spacing: var(--p-sm-ls); color: var(--ink); white-space: nowrap; }
+.fact__text { font-size: 16px; line-height: 24px; /* icon 44×52 + chữ 16px ở mọi khổ (trước: 32×38 + 13px trên tablet/điện thoại) */ font-weight: 600; letter-spacing: var(--p-sm-ls); color: var(--ink); white-space: nowrap; }
 
 /* Lời mời: [1000+ cam · người đã kiểm tra · Bạn thì sao?] một dòng chữ, bên dưới là nút chàm đặc (không còn khung chàm) */
-.intro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-16); width: 100%; }
+.intro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--hero-rhythm); width: 100%; }
 .intro__proof { margin: 0; text-wrap: pretty; }   /* một câu liền: "1000+" nằm trong dòng chữ, hết chỗ thì xuống dòng tự nhiên */
 .intro__num { margin-right: var(--space-4); font-size: var(--h3-size); line-height: var(--h3-lh); font-weight: 700; letter-spacing: var(--h3-ls);   /* Heading 3 */ color: var(--brand-cam); }
 .intro__lines { font-size: var(--h4-size); line-height: var(--h4-lh); letter-spacing: var(--h4-ls); font-weight: 500; color: var(--ink); }
@@ -278,18 +280,15 @@ body { background: var(--page-bg); }
   /* Mobile: 3 thông tin chia đều */
   .facts { width: 100%; justify-content: space-around; gap: var(--space-8); }
   .fact { align-items: center; text-align: center; }
-  .fact__icon { width: 32px; height: 38px; }
-  .fact__text { font-size: var(--p-mini-size); line-height: var(--p-mini-lh); letter-spacing: var(--p-mini-ls); }
   /* Lời mời trên mobile: [1000+ | 2 dòng chữ] căn giữa, nút chàm rộng hết khung bên dưới */
   .intro { align-items: stretch; }
   .intro__proof { text-align: center; }
   .intro__lines { font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); }   /* P-sm */
   .intro__num { font-size: var(--p-size); line-height: var(--p-lh); letter-spacing: var(--p-ls); }   /* P (đậm, cam) */
   .intro__cta { width: 100%; }
-  .hero { --hero-rhythm: var(--space-16); }   /* mobile: các cụm hero sát hơn desktop (24px) */
+  .hero { --hero-rhythm: var(--space-20); }   /* tablet/điện thoại: 20px (máy tính 24px) */
   /* Cỡ chữ mobile theo thang design system: tiêu đề dùng H1 mobile (32/38, token tự đổi ≤640px), body P-sm 14px, chú thích P-mini */
   .hero__lead { font-size: var(--p-size); line-height: var(--p-lh); letter-spacing: var(--p-ls); }   /* thân bài Body-lg (website TCP .slide-copy p: 18px; mobile 16px) */
-  .hero__method { font-size: var(--p-mini-size); line-height: var(--p-mini-lh); letter-spacing: var(--p-mini-ls); }   /* chú thích, cùng cỡ dòng *Các thông tin… */
   .res__top .logo { font-size: 16px; }   /* logo chữ: không thuộc thang chữ */
   .cards__item figcaption b { font-size: var(--p-sm-size); line-height: var(--p-sm-lh); letter-spacing: var(--p-sm-ls); }
   
@@ -328,23 +327,21 @@ body { background: var(--page-bg); }
 /* Hero tách 2 khối: khối chữ nền trắng + khối ảnh riêng (không gradient/mask).
    Khối ảnh nền trắng như khối chữ (nền ảnh #F9FBFE gần trắng nên không lộ viền); ảnh giữ nguyên tỉ lệ, đủ 6 nhân vật. */
 .hero__grid.home-block { background: transparent; padding: 0; border-radius: 0; overflow: visible; gap: var(--space-24); align-items: stretch; }
-.hero__copy .hero__title { font-size: var(--h2-size); line-height: var(--h2-lh); letter-spacing: var(--h2-ls); }   /* mọi khổ màn hình: tối đa bằng bản 1440 (H2 30px; mobile token H2 = 24px) */
+.hero__copy .hero__title { font-size: var(--h1-size); line-height: var(--h1-lh); letter-spacing: var(--h1-ls); }   /* cùng cỡ tên chân dung trên cover trang kết quả ở mọi khổ */
+@media (max-width: 640px) { .hero__copy .hero__title { font-size: var(--h2-size); line-height: var(--h2-lh); letter-spacing: var(--h2-ls); } }   /* điện thoại: trang kết quả cũng dùng H2 (30px, dưới 360px là 26px) */   /* mọi khổ màn hình: tối đa bằng bản 1440 (H2 30px; mobile token H2 = 24px) */
 .hero__copy { max-width: none; background: var(--white); border-radius: var(--radius-lg); padding: var(--space-48); align-content: center; }
 .hero__art { display: flex; align-items: center; justify-self: stretch; margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: transparent; }   /* bỏ nền khối: ảnh nằm thẳng trên nền trang (bản cũ: hero-scene.webp, nền trắng) */
 /* hero-vector.webp đã tách nền trong suốt, không cần hoà nền bằng mix-blend-mode */
 .hero__art img { width: 100%; height: auto; object-fit: contain; -webkit-mask-image: none; mask-image: none; }
 /* Hai khối cạnh nhau từ 1200px: chữ gọn lại (tiêu đề H2, body P-sm, chú thích P-mini) để khối chữ cao xấp xỉ ảnh */
 @media (min-width: 1200px) {
-  .hero { --hero-rhythm: var(--space-16); }
-  .hero__grid.home-block { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  /* từ 1200px giữ nhịp 24px như máy tính */
+  .hero__grid.home-block { grid-template-columns: minmax(0, 9fr) minmax(0, 14fr); }   /* cột chữ rộng hơn chút (trước 4:7) để tiêu đề to vừa cột mà ảnh không bị cắt nhiều */
+  .hero__copy .hero__title { font-size: min(var(--h1-size), 3.5vw); }   /* 1200–1370px: nhỏ hơn 48px vài px cho vừa cột; từ ~1370px là đúng 48px */
   .hero__art img { height: 100%; object-fit: cover; object-position: 50% 55%; }   /* ảnh cảnh phủ kín khối, cao bằng khối chữ */
   .hero__copy { padding: var(--space-32) var(--space-40); }
   .hero__lead { font-size: var(--p-size); line-height: var(--p-lh); letter-spacing: var(--p-ls); }   /* thân bài Body-lg (website TCP .slide-copy p: 18px; mobile 16px) */
-  .hero__method { font-size: var(--p-mini-size); line-height: var(--p-mini-lh); letter-spacing: var(--p-mini-ls); }
   .facts { gap: var(--space-32); }
-  .fact__icon { width: 32px; height: 38px; }
-  .fact__text { font-size: var(--p-mini-size); line-height: var(--p-mini-lh); letter-spacing: var(--p-mini-ls); }
-  .intro { gap: var(--space-12); }
   .intro__num { font-size: var(--h4-size); line-height: var(--h4-lh); letter-spacing: var(--h4-ls); }
   .intro__lines { font-size: var(--p-size); line-height: var(--p-lh); letter-spacing: var(--p-ls); }
 }
@@ -420,3 +417,4 @@ html { scroll-behavior: smooth; }
   ::view-transition-old(root), ::view-transition-new(root), .slide-next, .slide-prev { animation: none; }
   html { scroll-behavior: auto; }
 }
+@media (max-width: 359px) { .facts { gap: var(--space-4); } .fact__text { font-size: 15px; } }   /* 320–340px: 3 cụm vừa một hàng, không kéo giãn khung */   /* đặt cuối file để thắng các rule ≤640px */
