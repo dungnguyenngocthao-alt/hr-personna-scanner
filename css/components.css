@@ -50,8 +50,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
     --h2-size: 30px; --h2-lh: 38px; --h2-ls: 0;
     --h3-size: 24px; --h3-lh: 32px;
     --h4-size: 20px; --h4-lh: 28px;
-    --p-size: 16px; --p-lh: 26px;        /* website TCP mobile: thân bài 16/25–26 */
-    --p-sm-size: 15px; --p-sm-lh: 24px;  /* Body-sm */
+    --p-size: 16px; --p-lh: 27px;        /* website TCP mobile: thân bài 16/25–26 */
+    --p-sm-size: 15px; --p-sm-lh: 25px;  /* Body-sm */
   }
 }
 @media (max-width: 359px) { :root { --h2-size: 26px; --h2-lh: 34px; } }   /* điện thoại rất hẹp (320–340): "hình mẫu HR nào?" không xuống dòng nên cần nhỏ lại để vừa khung */
