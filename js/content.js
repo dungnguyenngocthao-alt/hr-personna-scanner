@@ -93,7 +93,7 @@ window.TEXT = {
     title: 'Chọn nhân vật của bạn',            // Figma 3:5048
     lead: 'Để chân dung hợp với bạn hơn nhé.',
     options: [
-      { id: 'female', label: 'Nữ',  img: 'assets/gender-female.webp?v=4', alt: 'Minh họa nhân vật nữ' },
+      { id: 'female', label: 'Nữ',  img: 'assets/gender-female.webp?v=5', alt: 'Minh họa nhân vật nữ' },
       { id: 'male',   label: 'Nam', img: 'assets/gender-male.webp?v=2',   alt: 'Minh họa nhân vật nam' },
     ],
     next: 'Tiếp tục',
