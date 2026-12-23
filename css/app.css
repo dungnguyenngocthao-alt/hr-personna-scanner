@@ -369,7 +369,8 @@ body { background: var(--page-bg); }
 .cards__dot.is-active { width: 24px; background: var(--primary-bright); }
 .cards__dot:focus-visible { box-shadow: var(--focus-ring); }
 @media (prefers-reduced-motion: reduce) { .cards__dot { transition: none; } }
-.home-disclaimer { margin-top: var(--space-12); }
+.home-disclaimer { margin-top: var(--space-12); font-size: 14px; line-height: 23px; letter-spacing: 0.3px; }   /* cùng cỡ dòng "Được phát triển…" (14px) */
+@media (max-width: 1024px) { .home-disclaimer { text-align: center; } }   /* tablet, điện thoại: canh giữa như hàng chấm và nút chuyển ảnh bên trên */
 
 @media (max-width: 1024px) {
   .hero__grid.home-block { gap: var(--space-16); }
