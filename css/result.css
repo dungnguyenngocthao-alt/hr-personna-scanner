@@ -101,8 +101,8 @@
   margin: 0; display: grid; justify-items: center; align-content: center; gap: var(--space-8);   /* không nền: hình lớn đặt thẳng trên khối trắng */
 }
 .combo__card[hidden] { display: none; }
-.combo__card img { width: 100%; max-width: 280px; aspect-ratio: 1; height: auto; object-fit: contain; display: block; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
-.combo__card:hover img { transform: scale(1.05); }
+.combo__card img { width: 100%; max-width: 280px; aspect-ratio: 1; height: auto; object-fit: contain; object-position: 50% 100%; display: block; transform: scale(var(--k, 1)); transform-origin: 50% 100%; transition: transform .35s cubic-bezier(.2,.8,.2,1); }   /* --k (app.js FIG_H): mọi nhân vật cao bằng nhau, giữ chân cố định */
+.combo__card:hover img { transform: scale(calc(var(--k, 1) * 1.05)); }
 .combo__card figcaption { display: grid; gap: 2px; justify-items: center; text-align: center; }
 .combo__card figcaption b { color: var(--c); font-size: var(--h4-size); line-height: var(--h4-lh); letter-spacing: var(--h4-ls); font-weight: 600; }
 .combo__card figcaption span { color: var(--muted-foreground); font-size: var(--p-mini-size); line-height: var(--p-mini-lh); letter-spacing: var(--p-mini-ls); }

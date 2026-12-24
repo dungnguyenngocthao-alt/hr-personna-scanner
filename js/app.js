@@ -423,6 +423,10 @@
   const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');   // `**…**` trong đặc tả = chữ đậm
   /* Thẻ chân dung ở khối Chân dung kép / Đa diện: 1 nhân vật theo giới tính đã chọn (card-XX-f / -m, cùng hình "Câu hỏi mang về") */
   const cut = c => (((TEXT.result.questionArt || {})[c]) || `assets/card-${c}-{g}.webp?v=1`).replace('{g}', S && S.gender === 'male' ? 'm' : 'f');
+  /* Chiều cao nhân vật (đỉnh đầu → chân) so với chiều cao ảnh card-XX-f / -m, đo tay trên lưới 5%. Đồ vật trên đầu (cờ, đồng hồ, bánh răng…) không tính.
+     Ảnh có khoảng trống phía trên khác nhau → khi đặt vào khung vuông, người to nhỏ không đều. --k co/giãn quanh chân cho mọi nhân vật cao bằng nhau (86% khung — đủ chỗ cho lá cờ của Tiên Phong nữ không chạm mép ô). */
+  const FIG_H = { f: { KT: .99, DH: .985, TP: .82, GN: .965, GM: .925, TL: .885 }, m: { KT: .955, DH: .985, TP: .985, GN: .98, GM: .925, TL: .905 } };
+  const figK = c => (.86 / FIG_H[S && S.gender === 'male' ? 'm' : 'f'][c]).toFixed(3);
   /* Nền khối "Mảnh ghép chiến lược": assets/tcp-{mã}.jpg là vùng chỉ có đồ vật (không có người), cắt sẵn từ PNG gốc
      của banner rồi phóng lên 1600px cho màn retina → không còn vỡ hạt. Điểm neo dọc giữ đúng phần tranh đẹp nhất.
      URL để inline (không qua biến CSS). */
@@ -474,7 +478,7 @@
       const text = kase === 'multi6' ? fill(FR.ALL6, { primary: p.name })
         : kase === 'multi3' ? fill(FR.C, { e1: ESS[pc], e2: ESS[others[0]], e3: ESS[others[1]] })
         : fill(FR.B, { e1: ESS[pc], e2: ESS[crew[0]] });
-      const slides = crew.map((c, i) => `<figure class="combo__card" data-i="${i}"${i ? ' hidden' : ''} style="--c:${color(c)}"><img ${pic(cut(c), '280px')} alt="Minh họa ${esc(P[c].name)}" width="240" height="240"><figcaption><b>${esc(P[c].name)}</b><span>${esc(P[c].en)}</span></figcaption></figure>`).join('');
+      const slides = crew.map((c, i) => `<figure class="combo__card" data-i="${i}"${i ? ' hidden' : ''} style="--c:${color(c)};--k:${figK(c)}"><img ${pic(cut(c), '280px')} alt="Minh họa ${esc(P[c].name)}" width="240" height="240"><figcaption><b>${esc(P[c].name)}</b><span>${esc(P[c].en)}</span></figcaption></figure>`).join('');
       const nav = crew.length > 1 ? `<div class="combo__nav"><button class="btn btn--ghost icon-btn btn--sm" data-dir="-1" aria-label="Chân dung trước">${icon('chevron-left')}</button><span class="p-mini" id="combo-pos">1 / ${crew.length}</span><button class="btn btn--ghost icon-btn btn--sm" data-dir="1" aria-label="Chân dung sau">${icon('chevron-right')}</button></div>` : '';
       combo = `<article class="tile tile--combo">
         <div class="combo__copy">
