@@ -336,7 +336,8 @@ body { background: var(--page-bg); }
   /* từ 1200px giữ nhịp 24px như máy tính */
   .hero__grid.home-block { grid-template-columns: minmax(0, 9fr) minmax(0, 14fr); }   /* cột chữ rộng hơn chút (trước 4:7) để tiêu đề to vừa cột mà ảnh không bị cắt nhiều */
   .hero__copy .hero__title { font-size: min(var(--h1-size), 3.5vw); }   /* 1200–1370px: nhỏ hơn 48px vài px cho vừa cột; từ ~1370px là đúng 48px */
-  .hero__art img { height: 100%; object-fit: cover; object-position: 50% 55%; }   /* ảnh cảnh phủ kín khối, cao bằng khối chữ */
+  .hero__art { justify-content: center; align-items: center; }
+  .hero__art img { width: 100%; height: auto; max-height: 100%; object-fit: contain; }   /* hình (đã cắt bỏ viền trống) to hết cột nhưng không bị cắt mép, nằm giữa theo chiều dọc */
   .hero__copy { padding: var(--space-32) var(--space-40); }
   .hero__lead { font-size: var(--p-size); line-height: var(--p-lh); letter-spacing: var(--p-ls); }   /* thân bài Body-lg (website TCP .slide-copy p: 18px; mobile 16px) */
   .facts { gap: var(--space-32); }

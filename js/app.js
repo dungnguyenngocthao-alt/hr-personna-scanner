@@ -12,7 +12,7 @@
   const color = code => `var(--persona-${code.toLowerCase()})`;
   /* Ảnh minh họa: khai báo các cỡ có sẵn trong assets/sizes/ (tạo bằng tools/make-sizes.py) để trình duyệt chọn đúng cỡ hiển thị.
      Nếu chỉ dùng ảnh gốc 1400–3344px, trình duyệt phải thu nhỏ 4–7 lần và nét mảnh bị răng cưa. */
-  const IMG_W = { 'hero-vector': [800, 1200, 1600, 2200], card: [240, 400, 800], banner: [900, 1300, 1800, 2400], mate: [500, 900], q: [300, 560, 900] };
+  const IMG_W = { 'hero-vector': [800, 1200, 1381], card: [240, 400, 800], banner: [900, 1300, 1800, 2400], mate: [500, 900], q: [300, 560, 900] };
   const pic = (src, sizes) => {
     const m = src.match(/^assets\/((hero-vector|card|banner|mate|q)[^.]*)\.webp(\?.*)?$/);
     return `src="${src}"` + (m ? ` srcset="${IMG_W[m[2]].map(w => `assets/sizes/${m[1]}-${w}.webp${m[3] || ''} ${w}w`).join(', ')}" sizes="${sizes}"` : '');
@@ -148,7 +148,7 @@
           <button class="btn btn--lg btn--round intro__cta" id="start">${esc(H.cta)} ${icon('arrow-right')}</button>
         </div>
       </div>
-      <div class="hero__art"><img ${pic('assets/hero-vector.webp?v=9', '(min-width: 1441px) 900px, (min-width: 1025px) 64vw, 100vw')} alt="${esc(H.heroAlt)}" width="3344" height="1882"></div>
+      <div class="hero__art"><img ${pic('assets/hero-vector.webp?v=11', '(min-width: 1441px) 900px, (min-width: 1025px) 64vw, 100vw')} alt="${esc(H.heroAlt)}" width="1381" height="921"></div>
     </div></div></section>
     <section class="cards-band" aria-label="${esc(H.stripLabel)}"><div class="container"><div class="cards home-block">
       <div class="cards__head">
