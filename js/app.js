@@ -393,14 +393,19 @@
       consent: () => document.getElementById('consent').checked,
       dataConsent: () => document.getElementById('dataConsent').checked,
     };
-    let first = null;
+    let first = null, consentBad = false;
     Object.entries(rules).forEach(([id, ok]) => {
       const input = document.getElementById(id); if (!input) return;
       const bad = !ok(val(id));
       input.setAttribute('aria-invalid', bad);
-      document.getElementById(id + '-err').innerHTML = bad ? `${icon('circle-alert')}<span>${esc(E[id])}</span>` : '';
+      const isConsent = id === 'consent' || id === 'dataConsent';
+      if (isConsent) consentBad = consentBad || bad;
+      else document.getElementById(id + '-err').innerHTML = bad ? `${icon('circle-alert')}<span>${esc(E[id])}</span>` : '';
       if (bad && !first) first = input;
     });
+    // 2 ô đồng ý: một câu chung, hiện dưới ô thứ hai (theo bản QC)
+    document.getElementById('consent-err').innerHTML = '';
+    document.getElementById('dataConsent-err').innerHTML = consentBad ? `${icon('circle-alert')}<span>${esc(E.consentRequired)}</span>` : '';
     icons();
     if (first) { first.focus(); return; }
     const consent = document.getElementById('consent').checked, dataConsent = document.getElementById('dataConsent').checked;
@@ -590,6 +595,7 @@
         <div class="res__disclaimer">${R.disclaimer.map(t => `<p class="p-mini">${esc(t)}</p>`).join('')}
           <p class="p-mini">${esc(R.sourcesTitle)}:</p>
           <ul class="res__sources">${R.sources.map(t => `<li class="p-mini">${esc(t)}</li>`).join('')}</ul></div>
+        <p class="p-mini text-muted res__saved">${esc(R.saved)}</p>
       </section>
     </div>`;
 

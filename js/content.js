@@ -123,11 +123,10 @@ window.TEXT = {
     errors: {
       email: 'Email chưa đúng định dạng, ví dụ ten@congty.vn.',
       fullName: 'Nhập họ và tên để lời chào trong email đúng tên bạn.',
-      phone: 'Số điện thoại Việt Nam gồm 10 số, ví dụ 0912 345 678.',
+      phone: 'Nhập số điện thoại 10 chữ số (0912 345 678) hoặc dạng +84 tương ứng (+84 912 345 678).',
       company: 'Nhập tên công ty.',
       jobTitle: 'Chọn vai trò hiện tại của bạn.',
-      consent: 'Vui lòng đồng ý nhận thông tin để tiếp tục.',
-      dataConsent: 'Vui lòng đồng ý với chính sách và điều khoản để tiếp tục.',
+      consentRequired: 'Vui lòng tích cả hai ô đồng ý để tiếp tục.',   // một câu chung cho 2 ô đồng ý (theo bản QC)
     },
     back: 'Quay lại',
     submit: 'Xem chân dung của tôi',
@@ -165,6 +164,7 @@ window.TEXT = {
       contact: 'Hotline 0968 043 078 · support@talentconnectplus.edu.vn',
     },
     again: 'Làm lại bài trắc nghiệm',
+    saved: 'Thông tin và kết quả đã được lưu.',   // dòng cuối màn kết quả (theo bản QC)
     idle: 'Tự về trang chủ sau {s} giây',
     disclaimer: [
       'HR Persona Scanner là một trải nghiệm khám phá xu hướng hành vi, được lấy cảm hứng từ mô hình vai trò HR của Dave Ulrich (Human Resource Champions, 1997) và Nghiên cứu Năng lực HR của Đại học Michigan & RBL Group (HR Competency Study). Scanner sử dụng các tình huống và lựa chọn hành vi để phản ánh xu hướng làm việc nổi trội của người tham gia, thay vì đo lường năng lực, hiệu suất hay đặc điểm tâm lý.',

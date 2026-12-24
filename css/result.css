@@ -219,6 +219,7 @@
 .res__foot #idle:empty { display: none; }   /* dòng đếm giờ chỉ có ở máy booth */
 .res__disclaimer { display: grid; gap: var(--space-8); width: 100%; max-width: 720px; margin-inline: auto; text-align: left; color: var(--muted-foreground); }   /* rộng tối đa 720px, chữ căn trái, khối căn giữa trang */
 .res__disclaimer p { margin: 0; }
+.res__saved { margin: 0; text-align: center; }   /* dòng "Thông tin và kết quả đã được lưu." (theo bản QC) */
 .res__sources { margin: calc(-1 * var(--space-4)) 0 0; padding-left: var(--space-20); display: grid; gap: var(--space-4); }   /* 3 nguồn tham khảo, mỗi nguồn một dòng */
 
 /* ---------- Bộ chọn nhanh (demo) ---------- */
